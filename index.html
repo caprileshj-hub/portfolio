@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hector Capriles — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0f14; --surface: #111920; --border: #1e2a35;
+      --accent: #2dd4bf; --accent-dim: rgba(45,212,191,0.12);
+      --text: #e2e8f0; --text-muted: #8899a8; --text-dim: #4a5e6f;
+      --font-body: 'DM Sans', sans-serif; --font-mono: 'Space Mono', monospace;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; transition: opacity .2s; }
+    a:hover { opacity: .8; }
+
+    .lang-toggle { position: fixed; top: 1.25rem; right: 1.5rem; display: flex; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; z-index: 100; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+    .lang-btn { background: var(--surface); color: var(--text-dim); border: none; padding: 0.4rem 0.75rem; cursor: pointer; transition: all .2s; }
+    .lang-btn.active { background: var(--accent-dim); color: var(--accent); }
+    .lang-btn:hover { color: var(--accent); }
+
+    [data-lang="es"] { display: none !important; }
+    body.es [data-lang="en"] { display: none !important; }
+    body.es [data-lang="es"] { display: block !important; }
+    body.es span[data-lang="es"] { display: inline !important; }
+    body.es h3[data-lang="es"] { display: block !important; }
+
+    .header { max-width: 960px; margin: 0 auto; padding: 4rem 2rem 3rem; border-bottom: 1px solid var(--border); }
+    .header-label { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+    .header h1 { font-size: 2.2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+    .header > p { color: var(--text-muted); max-width: 620px; font-size: 1.05rem; }
+    .header-links { margin-top: 1.5rem; display: flex; gap: 1.5rem; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.8rem; }
+    .header-links a { color: var(--text-muted); border-bottom: 1px solid var(--border); padding-bottom: 2px; }
+    .header-links a:hover { color: var(--accent); border-color: var(--accent); }
+
+    .section { max-width: 960px; margin: 0 auto; padding: 3rem 2rem; }
+    .section-title { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 2rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+    .projects { display: flex; flex-direction: column; gap: 1.25rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.75rem 2rem; transition: border-color .25s, background .25s; display: block; }
+    .card:hover { border-color: var(--accent); background: rgba(17,25,32,0.8); opacity: 1; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 0.5rem; }
+    .card h3 { font-size: 1.1rem; font-weight: 600; }
+    .card-year { font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-dim); white-space: nowrap; }
+    .card p { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag { font-family: var(--font-mono); font-size: 0.65rem; background: var(--accent-dim); color: var(--accent); padding: 0.2rem 0.6rem; border-radius: 3px; }
+    .footer { max-width: 960px; margin: 0 auto; padding: 3rem 2rem; border-top: 1px solid var(--border); font-size: 0.8rem; color: var(--text-dim); font-family: var(--font-mono); }
+
+    @media (max-width: 600px) {
+      .header { padding: 2.5rem 1.25rem 2rem; } .header h1 { font-size: 1.6rem; }
+      .section { padding: 2rem 1.25rem; } .card { padding: 1.25rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('es')">ES</button>
+  </div>
+
+  <header class="header">
+    <div class="header-label" data-lang="en">Portfolio</div>
+    <div class="header-label" data-lang="es">Portafolio</div>
+    <h1>Hector Capriles</h1>
+    <p data-lang="en">Digital Transformation · IT Infrastructure · Security Governance · Applied AI for Organizational Strategy</p>
+    <p data-lang="es">Transformación Digital · Infraestructura TI · Gobernanza de Seguridad · IA Aplicada a Estrategia Organizacional</p>
+    <div class="header-links">
+      <a href="https://linkedin.com/in/hectorcapriles" target="_blank">LinkedIn</a>
+      <a href="https://github.com/hectorcapriles" target="_blank">GitHub</a>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-title" data-lang="en">Infrastructure &amp; Leadership</div>
+    <div class="section-title" data-lang="es">Infraestructura &amp; Liderazgo</div>
+    <div class="projects">
+      <a class="card" href="cases/ucv-lab-modernization.html">
+        <div class="card-top">
+          <h3 data-lang="en">Computer Lab Modernization — UCV</h3>
+          <h3 data-lang="es">Modernización de Laboratorios — UCV</h3>
+          <span class="card-year">2006</span>
+        </div>
+        <p data-lang="en">End-to-end technical design for a 6-lab, 132-node network upgrade serving 3,700 students. Structured cabling, HVAC, electrical systems, and 103 workstation deployment with modular capacity scaling.</p>
+        <p data-lang="es">Diseño técnico integral para 6 laboratorios con 132 nodos de red, sirviendo a 3.700 estudiantes. Cableado estructurado, HVAC, sistemas eléctricos y 103 estaciones de trabajo con capacidad modular escalable.</p>
+        <div class="tags">
+          <span class="tag">Structured Cabling</span>
+          <span class="tag">Gigabit Ethernet</span>
+          <span class="tag">HVAC</span>
+          <span class="tag">Capacity Planning</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title" data-lang="en">Development Projects</div>
+    <div class="section-title" data-lang="es">Proyectos de Desarrollo</div>
+    <div class="projects">
+      <a class="card" href="https://github.com/hectorcapriles" target="_blank">
+        <div class="card-top">
+          <h3 data-lang="en">GitHub Repositories →</h3>
+          <h3 data-lang="es">Repositorios en GitHub →</h3>
+        </div>
+        <p data-lang="en">Software development projects, scripts, and technical experiments.</p>
+        <p data-lang="es">Proyectos de desarrollo, scripts y experimentos técnicos.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Code</span></div>
+      </a>
+    </div>
+  </section>
+
+  <footer class="footer">Hector Capriles · South Florida · 2026</footer>
+
+  <script>
+    function setLang(l) {
+      document.body.classList.toggle('es', l === 'es');
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent.trim().toLowerCase() === l));
+      try { localStorage.setItem('portfolio-lang', l); } catch(e) {}
+    }
+    try { if (localStorage.getItem('portfolio-lang') === 'es') setLang('es'); } catch(e) {}
+  </script>
+</body>
+</html>
