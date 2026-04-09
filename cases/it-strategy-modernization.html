@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT Strategy Modernization — Hector Capriles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0f14; --surface: #111920; --border: #1e2a35;
+      --accent: #2dd4bf; --accent-dim: rgba(45,212,191,0.12);
+      --text: #e2e8f0; --text-muted: #8899a8; --text-dim: #4a5e6f;
+      --font-body: 'DM Sans', sans-serif; --font-mono: 'Space Mono', monospace;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { opacity: .8; }
+
+    .lang-toggle { position: fixed; top: 1.25rem; right: 1.5rem; display: flex; font-family: var(--font-mono); font-size: 0.7rem; z-index: 100; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+    .lang-btn { background: var(--surface); color: var(--text-dim); border: none; padding: 0.4rem 0.75rem; cursor: pointer; transition: all .2s; }
+    .lang-btn.active { background: var(--accent-dim); color: var(--accent); }
+    .lang-btn:hover { color: var(--accent); }
+
+    [data-lang="es"] { display: none !important; }
+    body.es [data-lang="en"] { display: none !important; }
+    body.es [data-lang="es"] { display: block !important; }
+
+    .back { max-width: 800px; margin: 0 auto; padding: 2rem 2rem 0; }
+    .back a { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); border-bottom: 1px solid var(--border); padding-bottom: 2px; }
+    .back a:hover { color: var(--accent); border-color: var(--accent); }
+
+    .hero { max-width: 800px; margin: 0 auto; padding: 3rem 2rem 2.5rem; border-bottom: 1px solid var(--border); }
+    .hero-label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+    .hero h1 { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    .hero-org { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+
+    .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+    .meta-label { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 0.3rem; }
+    .meta-value { font-size: 0.92rem; color: var(--text-muted); }
+
+    .content { max-width: 800px; margin: 0 auto; padding: 2.5rem 2rem; }
+    .content section { margin-bottom: 2.5rem; }
+    .content h2 { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border); }
+    .content p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; }
+
+    .highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+    .highlight-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1.25rem 1.5rem; }
+    .highlight-num { font-family: var(--font-mono); font-size: 1.5rem; font-weight: 700; color: var(--accent); margin-bottom: 0.2rem; }
+    .highlight-desc { font-size: 0.8rem; color: var(--text-muted); }
+
+    .decision { background: var(--surface); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+    .decision-title { font-weight: 600; font-size: 0.92rem; color: var(--text); margin-bottom: 0.4rem; }
+    .decision p { margin-bottom: 0; font-size: 0.88rem; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .tag { font-family: var(--font-mono); font-size: 0.65rem; background: var(--accent-dim); color: var(--accent); padding: 0.2rem 0.6rem; border-radius: 3px; }
+
+    .footer { max-width: 800px; margin: 0 auto; padding: 2rem 2rem 3rem; border-top: 1px solid var(--border); font-size: 0.75rem; color: var(--text-dim); font-family: var(--font-mono); }
+
+    @media (max-width: 600px) {
+      .hero { padding: 2rem 1.25rem; } .hero h1 { font-size: 1.4rem; }
+      .content { padding: 2rem 1.25rem; } .highlights { grid-template-columns: 1fr; }
+      .meta { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('es')">ES</button>
+  </div>
+
+  <div class="back">
+    <a href="../index.html" data-lang="en">← Portfolio</a>
+    <a href="../index.html" data-lang="es">← Portafolio</a>
+  </div>
+
+  <header class="hero">
+    <div class="hero-label" data-lang="en">Case Study</div>
+    <div class="hero-label" data-lang="es">Caso de Estudio</div>
+
+    <h1 data-lang="en">IT Strategy Modernization</h1>
+    <h1 data-lang="es">Modernización de Estrategia TI</h1>
+
+    <div class="hero-org" data-lang="en">Organization / Client Name</div>
+    <div class="hero-org" data-lang="es">Nombre de la Organización / Cliente</div>
+
+    <div class="meta" data-lang="en">
+      <div><div class="meta-label">Role</div><div class="meta-value">Strategy & Infrastructure Lead</div></div>
+      <div><div class="meta-label">Year</div><div class="meta-value">TBD</div></div>
+      <div><div class="meta-label">Type</div><div class="meta-value">Digital Transformation / IT Strategy</div></div>
+      <div><div class="meta-label">Methodology</div><div class="meta-value">Analysis, planning, and delivery</div></div>
+    </div>
+    <div class="meta" data-lang="es">
+      <div><div class="meta-label">Rol</div><div class="meta-value">Líder de Estrategia e Infraestructura</div></div>
+      <div><div class="meta-label">Año</div><div class="meta-value">Por definir</div></div>
+      <div><div class="meta-label">Tipo</div><div class="meta-value">Transformación Digital / Estrategia TI</div></div>
+      <div><div class="meta-label">Metodología</div><div class="meta-value">Análisis, planificación y entrega</div></div>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <section>
+      <h2 data-lang="en">At a Glance</h2>
+      <h2 data-lang="es">Resumen</h2>
+      <div class="highlights" data-lang="en">
+        <div class="highlight-card"><div class="highlight-num">TBD</div><div class="highlight-desc">Business units aligned to new IT strategy</div></div>
+        <div class="highlight-card"><div class="highlight-num">TBD</div><div class="highlight-desc">Technology platforms rationalized</div></div>
+        <div class="highlight-card"><div class="highlight-num">TBD</div><div class="highlight-desc">Cost savings / efficiency improvements</div></div>
+        <div class="highlight-card"><div class="highlight-num">TBD</div><div class="highlight-desc">Stakeholders engaged</div></div>
+      </div>
+      <div class="highlights" data-lang="es">
+        <div class="highlight-card"><div class="highlight-num">TBD</div><div class="highlight-desc">Unidades de negocio alineadas a la nueva estrategia TI</div></div>
+        <div class="highlight-card"><div class="highlight-num">TBD</div><div class="highlight-desc">Plataformas tecnológicas racionalizadas</div></div>
+        <div class="highlight-card"><div class="highlight-num">TBD</div><div class="highlight-desc">Ahorros de costos / mejoras de eficiencia</div></div>
+        <div class="highlight-card"><div class="highlight-num">TBD</div><div class="highlight-desc">Partes interesadas comprometidas</div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-lang="en">Challenge</h2>
+      <h2 data-lang="es">Desafío</h2>
+      <p data-lang="en">Describe the challenge here: legacy systems, fragmented operations, limited governance, or lack of strategic alignment across IT and business units.</p>
+      <p data-lang="es">Describe el desafío aquí: sistemas heredados, operaciones fragmentadas, gobernanza limitada o falta de alineación estratégica entre TI y las unidades de negocio.</p>
+    </section>
+
+    <section>
+      <h2 data-lang="en">Approach</h2>
+      <h2 data-lang="es">Enfoque</h2>
+      <p data-lang="en">Summarize the approach: assessment, stakeholder workshops, roadmap creation, technology rationalization, and implementation planning.</p>
+      <p data-lang="es">Resume el enfoque: evaluación, talleres con partes interesadas, creación de hoja de ruta, racionalización tecnológica y planificación de implementación.</p>
+    </section>
+
+    <section>
+      <h2 data-lang="en">Key Decisions</h2>
+      <h2 data-lang="es">Decisiones Clave</h2>
+      <div class="decision" data-lang="en">
+        <div class="decision-title">Decision placeholder</div>
+        <p>High-level decision outcome description goes here. Replace with the actual decision and impact.</p>
+      </div>
+      <div class="decision" data-lang="es">
+        <div class="decision-title">Título de decisión</div>
+        <p>La descripción del resultado de la decisión va aquí. Reemplaza con la decisión real y su impacto.</p>
+      </div>
+      <div class="decision" data-lang="en">
+        <div class="decision-title">Decision placeholder</div>
+        <p>High-level decision outcome description goes here. Replace with the actual decision and impact.</p>
+      </div>
+      <div class="decision" data-lang="es">
+        <div class="decision-title">Título de decisión</div>
+        <p>La descripción del resultado de la decisión va aquí. Reemplaza con la decisión real y su impacto.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-lang="en">Technical Scope</h2>
+      <h2 data-lang="es">Alcance Técnico</h2>
+      <p data-lang="en">Outline the technical scope: cloud migration, network redesign, governance framework, security controls, application portfolio rationalization, or automation initiatives.</p>
+      <p data-lang="es">Describe el alcance técnico: migración a la nube, rediseño de la red, marco de gobernanza, controles de seguridad, racionalización del portafolio de aplicaciones o iniciativas de automatización.</p>
+      <div class="tags">
+        <span class="tag">IT Strategy</span>
+        <span class="tag">Digital Transformation</span>
+        <span class="tag">Governance</span>
+        <span class="tag">Cloud</span>
+        <span class="tag">Security</span>
+        <span class="tag">Roadmap</span>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-lang="en">Outcome & Reflection</h2>
+      <h2 data-lang="es">Resultado y Reflexión</h2>
+      <p data-lang="en">Capture the outcome and learnings: the business value delivered, how the strategy reduced risk, and what the project proved about your leadership and technical judgment.</p>
+      <p data-lang="es">Captura el resultado y los aprendizajes: el valor empresarial entregado, cómo la estrategia redujo riesgos y qué probó el proyecto sobre tu liderazgo y criterio técnico.</p>
+    </section>
+
+  </div>
+
+  <footer class="footer">Hector Capriles · South Florida · 2026</footer>
+
+  <script>
+    function setLang(l) {
+      document.body.classList.toggle('es', l === 'es');
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent.trim().toLowerCase() === l));
+      try { localStorage.setItem('portfolio-lang', l); } catch(e) {}
+    }
+    try { if (localStorage.getItem('portfolio-lang') === 'es') setLang('es'); } catch(e) {}
+  </script>
+</body>
+</html>
