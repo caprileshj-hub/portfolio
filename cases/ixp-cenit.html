@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>National IXP — Hector Capriles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0f14; --surface: #111920; --border: #1e2a35;
+      --accent: #2dd4bf; --accent-dim: rgba(45,212,191,0.12);
+      --text: #e2e8f0; --text-muted: #8899a8; --text-dim: #4a5e6f;
+      --font-body: 'DM Sans', sans-serif; --font-mono: 'Space Mono', monospace;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { opacity: .8; }
+
+    .lang-toggle { position: fixed; top: 1.25rem; right: 1.5rem; display: flex; font-family: var(--font-mono); font-size: 0.7rem; z-index: 100; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+    .lang-btn { background: var(--surface); color: var(--text-dim); border: none; padding: 0.4rem 0.75rem; cursor: pointer; transition: all .2s; }
+    .lang-btn.active { background: var(--accent-dim); color: var(--accent); }
+    .lang-btn:hover { color: var(--accent); }
+
+    [data-lang="es"] { display: none !important; }
+    body.es [data-lang="en"] { display: none !important; }
+    body.es [data-lang="es"] { display: block !important; }
+
+    .back { max-width: 800px; margin: 0 auto; padding: 2rem 2rem 0; }
+    .back a { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); border-bottom: 1px solid var(--border); padding-bottom: 2px; }
+    .back a:hover { color: var(--accent); border-color: var(--accent); }
+
+    .hero { max-width: 800px; margin: 0 auto; padding: 3rem 2rem 2.5rem; border-bottom: 1px solid var(--border); }
+    .hero-label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+    .hero h1 { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    .hero-org { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+
+    .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+    .meta-label { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 0.3rem; }
+    .meta-value { font-size: 0.92rem; color: var(--text-muted); }
+
+    .content { max-width: 800px; margin: 0 auto; padding: 2.5rem 2rem; }
+    .content section { margin-bottom: 2.5rem; }
+    .content h2 { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border); }
+    .content p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; }
+
+    .highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+    .highlight-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1.25rem 1.5rem; }
+    .highlight-num { font-family: var(--font-mono); font-size: 1.5rem; font-weight: 700; color: var(--accent); margin-bottom: 0.2rem; }
+    .highlight-desc { font-size: 0.8rem; color: var(--text-muted); }
+
+    .decision { background: var(--surface); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+    .decision-title { font-weight: 600; font-size: 0.92rem; color: var(--text); margin-bottom: 0.4rem; }
+    .decision p { margin-bottom: 0; font-size: 0.88rem; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .tag { font-family: var(--font-mono); font-size: 0.65rem; background: var(--accent-dim); color: var(--accent); padding: 0.2rem 0.6rem; border-radius: 3px; }
+
+    .footer { max-width: 800px; margin: 0 auto; padding: 2rem 2rem 3rem; border-top: 1px solid var(--border); font-size: 0.75rem; color: var(--text-dim); font-family: var(--font-mono); }
+
+    @media (max-width: 600px) {
+      .hero { padding: 2rem 1.25rem; } .hero h1 { font-size: 1.4rem; }
+      .content { padding: 2rem 1.25rem; } .highlights { grid-template-columns: 1fr; }
+      .meta { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('es')">ES</button>
+  </div>
+
+  <div class="back">
+    <a href="../index.html" data-lang="en">← Portfolio</a>
+    <a href="../index.html" data-lang="es">← Portafolio</a>
+  </div>
+
+  <header class="hero">
+    <div class="hero-label" data-lang="en">Case Study</div>
+    <div class="hero-label" data-lang="es">Caso de Estudio</div>
+
+    <h1 data-lang="en">National Internet Exchange Point (IXP)</h1>
+    <h1 data-lang="es">Punto de Intercambio de Tráfico Nacional (IXP)</h1>
+
+    <div class="hero-org" data-lang="en">CENIT / REACCIUN — National Academic Network of Venezuela</div>
+    <div class="hero-org" data-lang="es">CENIT / REACCIUN — Red Académica Nacional de Venezuela</div>
+
+    <div class="meta" data-lang="en">
+      <div><div class="meta-label">Role</div><div class="meta-value">Co-author & Network Operations Team, REACCIUN</div></div>
+      <div><div class="meta-label">Period</div><div class="meta-value">2008–2014</div></div>
+      <div><div class="meta-label">Type</div><div class="meta-value">ISP-Scale Network Infrastructure</div></div>
+      <div><div class="meta-label">Scope</div><div class="meta-value">National — Multi-ISP Peering</div></div>
+    </div>
+    <div class="meta" data-lang="es">
+      <div><div class="meta-label">Rol</div><div class="meta-value">Coautor & Equipo de Operaciones de Red, REACCIUN</div></div>
+      <div><div class="meta-label">Período</div><div class="meta-value">2008–2014</div></div>
+      <div><div class="meta-label">Tipo</div><div class="meta-value">Infraestructura de Red a Escala de ISP</div></div>
+      <div><div class="meta-label">Alcance</div><div class="meta-value">Nacional — Peering Multi-ISP</div></div>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <section>
+      <h2 data-lang="en">At a Glance</h2>
+      <h2 data-lang="es">Resumen</h2>
+      <div class="highlights" data-lang="en">
+        <div class="highlight-card"><div class="highlight-num">10+</div><div class="highlight-desc">ISPs and government networks targeted for peering</div></div>
+        <div class="highlight-card"><div class="highlight-num">40%</div><div class="highlight-desc">Domestic traffic routed internationally (baseline)</div></div>
+        <div class="highlight-card"><div class="highlight-num">50%</div><div class="highlight-desc">Target latency reduction between affiliates</div></div>
+        <div class="highlight-card"><div class="highlight-num">30</div><div class="highlight-desc">Engineers trained in BGP, monitoring & IPv6</div></div>
+      </div>
+      <div class="highlights" data-lang="es">
+        <div class="highlight-card"><div class="highlight-num">10+</div><div class="highlight-desc">ISPs y redes gubernamentales objetivo de peering</div></div>
+        <div class="highlight-card"><div class="highlight-num">40%</div><div class="highlight-desc">Tráfico doméstico enrutado internacionalmente (línea base)</div></div>
+        <div class="highlight-card"><div class="highlight-num">50%</div><div class="highlight-desc">Reducción de latencia objetivo entre afiliados</div></div>
+        <div class="highlight-card"><div class="highlight-num">30</div><div class="highlight-desc">Ingenieros capacitados en BGP, monitoreo e IPv6</div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-lang="en">Challenge</h2>
+      <h2 data-lang="es">Desafío</h2>
+      <p data-lang="en">Over 40% of Venezuela's domestic internet traffic was being routed through the United States to reach destinations within the country. Government networks, universities, research centers, and commercial ISPs operated as disconnected islands, each relying on expensive international links to exchange data — even when sender and receiver were in the same city. Previous attempts to establish a Network Access Point (NAP) since 1998 had stalled due to the complexity and cost of building dedicated physical infrastructure.</p>
+      <p data-lang="es">Más del 40% del tráfico doméstico de Internet en Venezuela se enrutaba a través de Estados Unidos para alcanzar destinos dentro del país. Las redes gubernamentales, universidades, centros de investigación e ISPs comerciales operaban como islas desconectadas, cada una dependiendo de costosos enlaces internacionales para intercambiar datos — incluso cuando emisor y receptor estaban en la misma ciudad. Intentos previos de establecer un Punto de Acceso a la Red (NAP) desde 1998 se habían estancado por la complejidad y el costo de construir infraestructura física dedicada.</p>
+    </section>
+
+    <section>
+      <h2 data-lang="en">Approach</h2>
+      <h2 data-lang="es">Enfoque</h2>
+      <p data-lang="en">Rather than pursuing the full NAP model (which required a dedicated building and years of administrative work), CENIT proposed a leaner Internet Exchange Point (IXP) — a voluntary, neutral peering facility where ISPs and government networks could interconnect through bilateral agreements at minimal cost. The project leveraged REACCIUN's existing infrastructure and relationships as the foundation for the exchange.</p>
+      <p data-lang="en">The implementation was structured in three phases: equipment procurement and installation (4 months), ISP onboarding and traffic configuration (3 months), and capacity building through workshops on BGP, monitoring, and IPv6 (2 months).</p>
+      <p data-lang="es">En lugar de perseguir el modelo NAP completo (que requería un edificio dedicado y años de gestión administrativa), CENIT propuso un Punto de Intercambio de Tráfico (IXP) más ágil — una facilidad de peering neutral y voluntaria donde ISPs y redes gubernamentales pudieran interconectarse mediante acuerdos bilaterales a costo mínimo. El proyecto aprovechó la infraestructura y relaciones existentes de REACCIUN como base del intercambio.</p>
+      <p data-lang="es">La implementación se estructuró en tres fases: procura e instalación de equipos (4 meses), incorporación de ISPs y configuración de tráfico (3 meses), y fortalecimiento de capacidades a través de talleres de BGP, monitoreo e IPv6 (2 meses).</p>
+    </section>
+
+    <section>
+      <h2 data-lang="en">Key Decisions</h2>
+      <h2 data-lang="es">Decisiones Clave</h2>
+
+      <div class="decision" data-lang="en">
+        <div class="decision-title">IXP over NAP — pragmatic infrastructure choice</div>
+        <p>Chose a lightweight exchange point model over a full Network Access Point, eliminating the need for a dedicated facility and reducing implementation time from years to months. The IXP could be hosted in any location with multi-carrier connectivity.</p>
+      </div>
+      <div class="decision" data-lang="es">
+        <div class="decision-title">IXP sobre NAP — elección pragmática de infraestructura</div>
+        <p>Se eligió un modelo de punto de intercambio ligero sobre un Punto de Acceso a la Red completo, eliminando la necesidad de una instalación dedicada y reduciendo el tiempo de implementación de años a meses. El IXP podía alojarse en cualquier ubicación con conectividad multi-operador.</p>
+      </div>
+
+      <div class="decision" data-lang="en">
+        <div class="decision-title">Voluntary bilateral peering agreements</div>
+        <p>Designed the exchange around voluntary participation with bilateral peering contracts (no transit fees between peers), lowering the barrier to entry for both government and commercial ISPs. This neutral model encouraged adoption by treating all participants equally regardless of size.</p>
+      </div>
+      <div class="decision" data-lang="es">
+        <div class="decision-title">Acuerdos de peering bilaterales voluntarios</div>
+        <p>El intercambio se diseñó con participación voluntaria y contratos de peering bilaterales (sin tarifas de tránsito entre pares), reduciendo la barrera de entrada para ISPs gubernamentales y comerciales. Este modelo neutral incentivó la adopción al tratar a todos los participantes por igual sin importar su tamaño.</p>
+      </div>
+
+      <div class="decision" data-lang="en">
+        <div class="decision-title">Integrated capacity building program</div>
+        <p>Bundled 6 technical workshops (BGP configuration, traffic monitoring, IPv6) into the project plan — training 30 engineers across participating organizations. This ensured affiliates could independently manage their peering sessions post-deployment.</p>
+      </div>
+      <div class="decision" data-lang="es">
+        <div class="decision-title">Programa integrado de formación de capacidades</div>
+        <p>Se incorporaron 6 talleres técnicos (configuración BGP, monitoreo de tráfico, IPv6) en el plan del proyecto — capacitando a 30 ingenieros de las organizaciones participantes. Esto aseguró que los afiliados pudieran gestionar sus sesiones de peering de forma independiente después del despliegue.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-lang="en">Technical Scope</h2>
+      <h2 data-lang="es">Alcance Técnico</h2>
+      <p data-lang="en">The IXP infrastructure comprised dedicated routers and switches for traffic exchange, servers for route monitoring and traffic analysis, and telecommunications links connecting each affiliate. Stakeholders included CANTV (state telecom), Movilnet, REACCIUN, CORPOELEC, PDVSA, Platino, the Armed Forces network (Sicodena), and private carriers including NetUno, Digitel, Movistar, Inter, SuperCable, Global Crossing, and others. The project operated under peering and transit agreement frameworks standard to internet exchange operations worldwide.</p>
+      <p data-lang="es">La infraestructura del IXP comprendía enrutadores y switches dedicados para el intercambio de tráfico, servidores de monitoreo de rutas y análisis de tráfico, y enlaces de telecomunicaciones conectando cada afiliado. Los participantes incluían CANTV (telecomunicaciones del Estado), Movilnet, REACCIUN, CORPOELEC, PDVSA, Platino, la red de la Fuerza Armada (Sicodena), y operadores privados como NetUno, Digitel, Movistar, Inter, SuperCable, Global Crossing, entre otros.</p>
+      <div class="tags">
+        <span class="tag">BGP</span>
+        <span class="tag">Peering</span>
+        <span class="tag">IPv6</span>
+        <span class="tag">ISP Operations</span>
+        <span class="tag">Route Monitoring</span>
+        <span class="tag">Traffic Analysis</span>
+        <span class="tag">Multi-ISP</span>
+        <span class="tag">Internet Exchange</span>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-lang="en">Outcome & Reflection</h2>
+      <h2 data-lang="es">Resultado y Reflexión</h2>
+      <p data-lang="en">This project operated at the intersection of network engineering, public policy, and multi-stakeholder coordination. It required bridging the interests of government agencies, military networks, state-owned enterprises, and private telecom operators toward a common infrastructure goal — a challenge as much diplomatic as technical.</p>
+      <p data-lang="en">Working within REACCIUN's operations team gave me direct experience with ISP-scale routing, BGP peering dynamics, and the complexities of managing a neutral exchange point where competing organizations must cooperate. These skills — multi-stakeholder negotiation, infrastructure design at national scale, and training program delivery — have informed every infrastructure role I've held since.</p>
+      <p data-lang="es">Este proyecto operó en la intersección de ingeniería de redes, política pública y coordinación multi-stakeholder. Requirió conciliar los intereses de agencias gubernamentales, redes militares, empresas del Estado y operadores privados de telecomunicaciones hacia un objetivo común de infraestructura — un desafío tan diplomático como técnico.</p>
+      <p data-lang="es">Trabajar en el equipo de operaciones de REACCIUN me dio experiencia directa con enrutamiento a escala de ISP, dinámicas de peering BGP y las complejidades de gestionar un punto de intercambio neutral donde organizaciones competidoras deben cooperar. Estas habilidades — negociación multi-stakeholder, diseño de infraestructura a escala nacional y ejecución de programas de capacitación — han informado cada rol de infraestructura que he tenido desde entonces.</p>
+    </section>
+
+  </div>
+
+  <footer class="footer">Hector Capriles · South Florida · 2026</footer>
+
+  <script>
+    function setLang(l) {
+      document.body.classList.toggle('es', l === 'es');
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent.trim().toLowerCase() === l));
+      try { localStorage.setItem('portfolio-lang', l); } catch(e) {}
+    }
+    try { if (localStorage.getItem('portfolio-lang') === 'es') setLang('es'); } catch(e) {}
+  </script>
+</body>
+</html>

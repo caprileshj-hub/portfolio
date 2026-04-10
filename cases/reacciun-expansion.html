@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>REACCIUN Platform Expansion — Hector Capriles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0f14; --surface: #111920; --border: #1e2a35;
+      --accent: #2dd4bf; --accent-dim: rgba(45,212,191,0.12);
+      --text: #e2e8f0; --text-muted: #8899a8; --text-dim: #4a5e6f;
+      --font-body: 'DM Sans', sans-serif; --font-mono: 'Space Mono', monospace;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { opacity: .8; }
+
+    .lang-toggle { position: fixed; top: 1.25rem; right: 1.5rem; display: flex; font-family: var(--font-mono); font-size: 0.7rem; z-index: 100; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+    .lang-btn { background: var(--surface); color: var(--text-dim); border: none; padding: 0.4rem 0.75rem; cursor: pointer; transition: all .2s; }
+    .lang-btn.active { background: var(--accent-dim); color: var(--accent); }
+    .lang-btn:hover { color: var(--accent); }
+
+    [data-lang="es"] { display: none !important; }
+    body.es [data-lang="en"] { display: none !important; }
+    body.es [data-lang="es"] { display: block !important; }
+
+    .back { max-width: 800px; margin: 0 auto; padding: 2rem 2rem 0; }
+    .back a { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); border-bottom: 1px solid var(--border); padding-bottom: 2px; }
+    .back a:hover { color: var(--accent); border-color: var(--accent); }
+
+    .hero { max-width: 800px; margin: 0 auto; padding: 3rem 2rem 2.5rem; border-bottom: 1px solid var(--border); }
+    .hero-label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+    .hero h1 { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    .hero-org { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+
+    .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+    .meta-label { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 0.3rem; }
+    .meta-value { font-size: 0.92rem; color: var(--text-muted); }
+
+    .content { max-width: 800px; margin: 0 auto; padding: 2.5rem 2rem; }
+    .content section { margin-bottom: 2.5rem; }
+    .content h2 { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border); }
+    .content p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; }
+
+    .highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+    .highlight-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1.25rem 1.5rem; }
+    .highlight-num { font-family: var(--font-mono); font-size: 1.5rem; font-weight: 700; color: var(--accent); margin-bottom: 0.2rem; }
+    .highlight-desc { font-size: 0.8rem; color: var(--text-muted); }
+
+    .decision { background: var(--surface); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+    .decision-title { font-weight: 600; font-size: 0.92rem; color: var(--text); margin-bottom: 0.4rem; }
+    .decision p { margin-bottom: 0; font-size: 0.88rem; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .tag { font-family: var(--font-mono); font-size: 0.65rem; background: var(--accent-dim); color: var(--accent); padding: 0.2rem 0.6rem; border-radius: 3px; }
+
+    .footer { max-width: 800px; margin: 0 auto; padding: 2rem 2rem 3rem; border-top: 1px solid var(--border); font-size: 0.75rem; color: var(--text-dim); font-family: var(--font-mono); }
+
+    @media (max-width: 600px) {
+      .hero { padding: 2rem 1.25rem; } .hero h1 { font-size: 1.4rem; }
+      .content { padding: 2rem 1.25rem; } .highlights { grid-template-columns: 1fr; }
+      .meta { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('es')">ES</button>
+  </div>
+
+  <div class="back">
+    <a href="../index.html" data-lang="en">← Portfolio</a>
+    <a href="../index.html" data-lang="es">← Portafolio</a>
+  </div>
+
+  <header class="hero">
+    <div class="hero-label" data-lang="en">Case Study</div>
+    <div class="hero-label" data-lang="es">Caso de Estudio</div>
+
+    <h1 data-lang="en">National Academic Network Platform Expansion</h1>
+    <h1 data-lang="es">Ampliación de la Plataforma de la Red Académica Nacional</h1>
+
+    <div class="hero-org" data-lang="en">CENIT / REACCIUN — Ministry of Science and Technology, Venezuela</div>
+    <div class="hero-org" data-lang="es">CENIT / REACCIUN — Ministerio del Poder Popular para Ciencia y Tecnología, Venezuela</div>
+
+    <div class="meta" data-lang="en">
+      <div><div class="meta-label">Role</div><div class="meta-value">Sole Author — Strategic Proposal & Budget</div></div>
+      <div><div class="meta-label">Year</div><div class="meta-value">2012</div></div>
+      <div><div class="meta-label">Type</div><div class="meta-value">Platform Modernization & Capacity Expansion</div></div>
+      <div><div class="meta-label">Budget</div><div class="meta-value">~$3.47M USD (Bs. 14.9M at official 4.30 BsF/USD)</div></div>
+    </div>
+    <div class="meta" data-lang="es">
+      <div><div class="meta-label">Rol</div><div class="meta-value">Autor Único — Propuesta Estratégica y Presupuesto</div></div>
+      <div><div class="meta-label">Año</div><div class="meta-value">2012</div></div>
+      <div><div class="meta-label">Tipo</div><div class="meta-value">Modernización de Plataforma y Ampliación de Capacidad</div></div>
+      <div><div class="meta-label">Presupuesto</div><div class="meta-value">~$3,47M USD (Bs. 14,9M a tasa oficial 4,30 BsF/USD)</div></div>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <section>
+      <h2 data-lang="en">At a Glance</h2>
+      <h2 data-lang="es">Resumen</h2>
+      <div class="highlights" data-lang="en">
+        <div class="highlight-card"><div class="highlight-num">490</div><div class="highlight-desc">Institutions to be interconnected (universities, gov, research)</div></div>
+        <div class="highlight-card"><div class="highlight-num">18,835</div><div class="highlight-desc">Active email accounts managed</div></div>
+        <div class="highlight-card"><div class="highlight-num">8</div><div class="highlight-desc">New services proposed (virtualization, LDAP, ERP, streaming)</div></div>
+        <div class="highlight-card"><div class="highlight-num">$3.47M</div><div class="highlight-desc">Budget justified across 4 budget lines, 3 phases</div></div>
+      </div>
+      <div class="highlights" data-lang="es">
+        <div class="highlight-card"><div class="highlight-num">490</div><div class="highlight-desc">Instituciones a interconectar (universidades, gobierno, investigación)</div></div>
+        <div class="highlight-card"><div class="highlight-num">18.835</div><div class="highlight-desc">Cuentas de correo activas gestionadas</div></div>
+        <div class="highlight-card"><div class="highlight-num">8</div><div class="highlight-desc">Nuevos servicios propuestos (virtualización, LDAP, ERP, streaming)</div></div>
+        <div class="highlight-card"><div class="highlight-num">$3,47M</div><div class="highlight-desc">Presupuesto justificado en 4 partidas y 3 fases</div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-lang="en">Challenge</h2>
+      <h2 data-lang="es">Desafío</h2>
+      <p data-lang="en">REACCIUN — Venezuela's national academic and research network, operational since 1981 and a member of the Latin American advanced network cooperative CLARA — was serving approximately 400 institutions (37% academic/scientific, 63% government) with aging infrastructure. Five years of budget constraints had left core equipment past end-of-life, degrading service quality and blocking planned growth. The network managed 1,071 DNS domains, 18,835 email accounts, 164 hosted sites, 224 VoIP extensions, and 52 connectivity links, all running on hardware that could no longer be maintained or expanded.</p>
+      <p data-lang="en">The organization needed a comprehensive modernization proposal that would justify capital investment in new infrastructure while simultaneously expanding the network's reach and service portfolio to meet government mandates for centralized ICT services.</p>
+      <p data-lang="es">REACCIUN — la red académica y de investigación nacional de Venezuela, operativa desde 1981 y miembro de la cooperativa latinoamericana de redes avanzadas CLARA — servía a aproximadamente 400 instituciones (37% académicas/científicas, 63% gubernamentales) con infraestructura envejecida. Cinco años de restricciones presupuestarias habían dejado equipos críticos más allá de su vida útil, degradando la calidad del servicio y bloqueando el crecimiento planificado. La red gestionaba 1.071 dominios DNS, 18.835 cuentas de correo, 164 sitios hospedados, 224 extensiones VoIP y 52 enlaces de conectividad, todo funcionando sobre hardware que ya no podía mantenerse ni expandirse.</p>
+      <p data-lang="es">La organización necesitaba una propuesta integral de modernización que justificara la inversión de capital en nueva infraestructura, expandiendo simultáneamente el alcance y portafolio de servicios de la red para cumplir con los mandatos gubernamentales de servicios TIC centralizados.</p>
+    </section>
+
+    <section>
+      <h2 data-lang="en">Approach</h2>
+      <h2 data-lang="es">Enfoque</h2>
+      <p data-lang="en">I authored the complete strategic proposal — from technical justification to phased budget breakdown — as a single deliverable designed to secure external financing for the full modernization effort. The proposal had to satisfy both technical reviewers and ministerial-level decision-makers, requiring a document that could bridge infrastructure engineering with institutional strategy.</p>
+      <p data-lang="en">The project was structured in three execution phases spanning 11 months: infrastructure procurement and data center buildout (4 months), videoconference facility and advanced service deployment (3 months), and institutional onboarding, training, and outreach (4 months). The budget was distributed across four standard government budget lines: personnel ($465K), materials ($378K), non-personal services ($1.45M), and capital assets ($1.17M).</p>
+      <p data-lang="es">Elaboré la propuesta estratégica completa — desde la justificación técnica hasta el desglose presupuestario por fases — como un solo entregable diseñado para asegurar financiamiento externo para toda la modernización. La propuesta debía satisfacer tanto a revisores técnicos como a tomadores de decisión a nivel ministerial, requiriendo un documento que conectara la ingeniería de infraestructura con la estrategia institucional.</p>
+      <p data-lang="es">El proyecto se estructuró en tres fases de ejecución de 11 meses: procura de infraestructura y construcción del centro de datos (4 meses), instalación de sala de videoconferencia y despliegue de servicios avanzados (3 meses), e incorporación institucional, capacitación y divulgación (4 meses). El presupuesto se distribuyó en cuatro partidas estándar gubernamentales: personal ($465K), materiales ($378K), servicios no personales ($1,45M) y activos de capital ($1,17M).</p>
+    </section>
+
+    <section>
+      <h2 data-lang="en">Key Decisions</h2>
+      <h2 data-lang="es">Decisiones Clave</h2>
+
+      <div class="decision" data-lang="en">
+        <div class="decision-title">Service portfolio expansion over pure infrastructure refresh</div>
+        <p>Rather than simply replacing aging equipment, I designed the proposal to introduce 8 new services that would transform REACCIUN from a connectivity provider into a full-stack ICT platform: clustered email, clustered web hosting, server virtualization, live/on-demand streaming, national LDAP directory, IPv4/IPv6 address management, administrative ERP/CRM, and a telematics incident management system.</p>
+      </div>
+      <div class="decision" data-lang="es">
+        <div class="decision-title">Expansión del portafolio de servicios sobre simple renovación de infraestructura</div>
+        <p>En lugar de simplemente reemplazar equipos envejecidos, diseñé la propuesta para introducir 8 nuevos servicios que transformarían a REACCIUN de un proveedor de conectividad a una plataforma TIC completa: correo en clúster, hospedaje web en clúster, virtualización de servidores, streaming en vivo/bajo demanda, directorio LDAP nacional, gestión de direcciones IPv4/IPv6, ERP/CRM administrativo y sistema de gestión de incidentes telemáticos.</p>
+      </div>
+
+      <div class="decision" data-lang="en">
+        <div class="decision-title">Data center relocation to ministerial tower</div>
+        <p>Proposed building a new data center in the Torre Ministerial with proper HVAC, fire suppression, and physical security — rather than continuing to patch the existing facility. This included complete environmental systems (cooling, fire suppression, access control) designed to support next-generation equipment lifecycle requirements.</p>
+      </div>
+      <div class="decision" data-lang="es">
+        <div class="decision-title">Reubicación del centro de datos a la torre ministerial</div>
+        <p>Propuse construir un nuevo centro de datos en la Torre Ministerial con HVAC, extinción de incendios y seguridad física adecuados — en lugar de seguir parcheando la instalación existente. Esto incluyó sistemas ambientales completos (enfriamiento, extinción de incendios, control de acceso) diseñados para soportar los requerimientos del ciclo de vida de equipos de nueva generación.</p>
+      </div>
+
+      <div class="decision" data-lang="en">
+        <div class="decision-title">Scaled onboarding: from 400 to 490 institutions</div>
+        <p>Designed an expansion plan to grow the network by 90 institutions across three sectors (350 public administration, 51 universities, 80 other organizations), with a training program for 60 engineers and a formal outreach plan. This positioned the budget request not as maintenance but as growth — a critical distinction for securing government funding.</p>
+      </div>
+      <div class="decision" data-lang="es">
+        <div class="decision-title">Incorporación escalada: de 400 a 490 instituciones</div>
+        <p>Diseñé un plan de expansión para crecer la red en 90 instituciones de tres sectores (350 administración pública, 51 universidades, 80 otras organizaciones), con un programa de capacitación para 60 ingenieros y un plan formal de divulgación. Esto posicionó la solicitud presupuestaria no como mantenimiento sino como crecimiento — una distinción crítica para asegurar financiamiento gubernamental.</p>
+      </div>
+
+      <div class="decision" data-lang="en">
+        <div class="decision-title">CLARA integration as strategic justification</div>
+        <p>Leveraged REACCIUN's membership in CLARA (Latin American Advanced Networks Cooperation) to frame the investment as essential for Venezuela's participation in regional research infrastructure — elevating the proposal from an operational budget request to a strategic capability investment.</p>
+      </div>
+      <div class="decision" data-lang="es">
+        <div class="decision-title">Integración con CLARA como justificación estratégica</div>
+        <p>Aproveché la membresía de REACCIUN en CLARA (Cooperación Latino Americana de Redes Avanzadas) para enmarcar la inversión como esencial para la participación de Venezuela en la infraestructura regional de investigación — elevando la propuesta de una solicitud presupuestaria operativa a una inversión de capacidad estratégica.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-lang="en">Technical Scope</h2>
+      <h2 data-lang="es">Alcance Técnico</h2>
+      <p data-lang="en">Platform services at baseline: 1,071 DNS domains, 18,835 email accounts, 164 web hosting instances, 166 bundled DNS/hosting/email packages, 50 colocated server/VPS instances, 224 VoIP extensions, 160 mailing lists, 16 videoconference endpoints, and 52 connectivity links to member institutions. Upstream connectivity included 105 Mbps to commercial internet (via OCCAID/GlobeNet), 50 Mbps to advanced research networks (AMPATH), and 90 Mbps to CLARA/GÉANT. Network topology used eBGP multihop sessions across CANTV Frame Relay, CANTV ATM, EDC Networks metro ethernet, and NetUno metro ethernet links to reach member institutions nationwide.</p>
+      <p data-lang="en">Proposed additions: clustered email and web hosting, server virtualization platform, live/on-demand content streaming, national LDAP directory, IPv4/IPv6 address bank, ERP/CRM for administrative management, and telematics incident management. Physical infrastructure: new data center in Torre Ministerial with dedicated HVAC, fire suppression, security systems, and monitoring operations center.</p>
+      <p data-lang="es">Servicios de la plataforma en línea base: 1.071 dominios DNS, 18.835 cuentas de correo, 164 instancias de hospedaje web, 166 paquetes combinados DNS/hospedaje/correo, 50 instancias de colocación de servidores/VPS, 224 extensiones VoIP, 160 listas de correo, 16 endpoints de videoconferencia y 52 enlaces de conectividad a instituciones miembro. Conectividad upstream: 105 Mbps a internet comercial (vía OCCAID/GlobeNet), 50 Mbps a redes avanzadas de investigación (AMPATH) y 90 Mbps a CLARA/GÉANT. La topología usaba sesiones eBGP multihop sobre CANTV Frame Relay, CANTV ATM, EDC Networks metro ethernet y NetUno metro ethernet para alcanzar instituciones miembro a nivel nacional.</p>
+      <p data-lang="es">Adiciones propuestas: correo y hospedaje web en clúster, plataforma de virtualización de servidores, streaming de contenidos en vivo/bajo demanda, directorio LDAP nacional, banco de direcciones IPv4/IPv6, ERP/CRM para gestión administrativa y gestión de incidentes telemáticos. Infraestructura física: nuevo centro de datos en Torre Ministerial con HVAC dedicado, extinción de incendios, sistemas de seguridad y centro de operaciones de monitoreo.</p>
+      <div class="tags">
+        <span class="tag">eBGP Multihop</span>
+        <span class="tag">CLARA/GÉANT</span>
+        <span class="tag">AMPATH</span>
+        <span class="tag">VoIP</span>
+        <span class="tag">DNS</span>
+        <span class="tag">LDAP</span>
+        <span class="tag">IPv6</span>
+        <span class="tag">Virtualization</span>
+        <span class="tag">Data Center</span>
+        <span class="tag">ERP/CRM</span>
+        <span class="tag">Frame Relay</span>
+        <span class="tag">Metro Ethernet</span>
+        <span class="tag">CORPOELEC</span>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-lang="en">Outcome & Reflection</h2>
+      <h2 data-lang="es">Resultado y Reflexión</h2>
+      <p data-lang="en">This proposal represented a transition in my career from hands-on network operations to strategic technology leadership. Sole-authoring a $3.47M budget justification required synthesizing technical infrastructure requirements with institutional strategy, government budgeting frameworks, and multi-stakeholder value propositions — skills that directly informed my later dual CTO/CFO role at the Vargas Mayoralty.</p>
+      <p data-lang="en">I later carried this project's vision forward when I moved to OPSU/ProFE, reformulating the REACCIUN expansion concept under MPPEU's territorial education mandates. From OPSU, I coordinated a multi-institutional coalition — MPPEU, CORPOELEC (national electric utility with fiber optic backbone), and Misión Sucre — to extend connectivity not just to main university campuses but to all branch locations and extensions nationwide, including remote sites like the Aldea Bolivariana Gran Sabana. This effort was driven by my conviction that REACCIUN was being abandoned and needed institutional champions beyond CENIT to survive.</p>
+      <p data-lang="en">The document also forced me to think about technology platforms as service portfolios rather than hardware inventories — an approach that translates directly to modern cloud and managed services strategy. Framing infrastructure investment as capability expansion (not just equipment replacement) became a recurring pattern in every budget I've built since.</p>
+      <p data-lang="es">Esta propuesta representó una transición en mi carrera de operaciones de red prácticas a liderazgo tecnológico estratégico. Ser autor único de una justificación presupuestaria de $3,47M requirió sintetizar requerimientos de infraestructura técnica con estrategia institucional, marcos presupuestarios gubernamentales y propuestas de valor multi-stakeholder — habilidades que informaron directamente mi posterior rol dual de CTO/CFO en la Alcaldía de Vargas.</p>
+      <p data-lang="es">Posteriormente llevé la visión de este proyecto cuando me mudé a OPSU/ProFE, reformulando el concepto de ampliación de REACCIUN bajo los mandatos de territorialización educativa del MPPEU. Desde OPSU, coordiné una coalición multi-institucional — MPPEU, CORPOELEC (empresa eléctrica nacional con backbone de fibra óptica) y Misión Sucre — para extender la conectividad no solo a las sedes principales universitarias sino a todos los núcleos y extensiones a nivel nacional, incluyendo sitios remotos como la Aldea Bolivariana Gran Sabana. Este esfuerzo fue impulsado por mi convicción de que REACCIUN estaba siendo abandonada y necesitaba campeones institucionales más allá de CENIT para sobrevivir.</p>
+      <p data-lang="es">El documento también me obligó a pensar en plataformas tecnológicas como portafolios de servicios en lugar de inventarios de hardware — un enfoque que se traduce directamente a estrategia moderna de nube y servicios gestionados. Enmarcar la inversión en infraestructura como expansión de capacidades (no solo reemplazo de equipos) se convirtió en un patrón recurrente en cada presupuesto que he elaborado desde entonces.</p>
+    </section>
+
+  </div>
+
+  <footer class="footer">Hector Capriles · South Florida · 2026</footer>
+
+  <script>
+    function setLang(l) {
+      document.body.classList.toggle('es', l === 'es');
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent.trim().toLowerCase() === l));
+      try { localStorage.setItem('portfolio-lang', l); } catch(e) {}
+    }
+    try { if (localStorage.getItem('portfolio-lang') === 'es') setLang('es'); } catch(e) {}
+  </script>
+</body>
+</html>

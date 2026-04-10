@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Social Benefits Systematization — Hector Capriles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #0a0f14; --surface: #111920; --border: #1e2a35; --accent: #2dd4bf; --accent-dim: rgba(45,212,191,0.12); --text: #e2e8f0; --text-muted: #8899a8; --text-dim: #4a5e6f; --font-body: 'DM Sans', sans-serif; --font-mono: 'Space Mono', monospace; }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; } a:hover { opacity: .8; }
+    .lang-toggle { position: fixed; top: 1.25rem; right: 1.5rem; display: flex; font-family: var(--font-mono); font-size: 0.7rem; z-index: 100; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+    .lang-btn { background: var(--surface); color: var(--text-dim); border: none; padding: 0.4rem 0.75rem; cursor: pointer; transition: all .2s; }
+    .lang-btn.active { background: var(--accent-dim); color: var(--accent); } .lang-btn:hover { color: var(--accent); }
+    [data-lang="es"] { display: none !important; } body.es [data-lang="en"] { display: none !important; } body.es [data-lang="es"] { display: block !important; }
+    .back { max-width: 800px; margin: 0 auto; padding: 2rem 2rem 0; }
+    .back a { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); border-bottom: 1px solid var(--border); padding-bottom: 2px; } .back a:hover { color: var(--accent); border-color: var(--accent); }
+    .hero { max-width: 800px; margin: 0 auto; padding: 3rem 2rem 2.5rem; border-bottom: 1px solid var(--border); }
+    .hero-label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+    .hero h1 { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    .hero-org { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+    .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+    .meta-label { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 0.3rem; }
+    .meta-value { font-size: 0.92rem; color: var(--text-muted); }
+    .content { max-width: 800px; margin: 0 auto; padding: 2.5rem 2rem; }
+    .content section { margin-bottom: 2.5rem; }
+    .content h2 { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border); }
+    .content p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; }
+    .highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+    .highlight-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1.25rem 1.5rem; }
+    .highlight-num { font-family: var(--font-mono); font-size: 1.5rem; font-weight: 700; color: var(--accent); margin-bottom: 0.2rem; }
+    .highlight-desc { font-size: 0.8rem; color: var(--text-muted); }
+    .decision { background: var(--surface); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+    .decision-title { font-weight: 600; font-size: 0.92rem; color: var(--text); margin-bottom: 0.4rem; }
+    .decision p { margin-bottom: 0; font-size: 0.88rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .tag { font-family: var(--font-mono); font-size: 0.65rem; background: var(--accent-dim); color: var(--accent); padding: 0.2rem 0.6rem; border-radius: 3px; }
+    .footer { max-width: 800px; margin: 0 auto; padding: 2rem 2rem 3rem; border-top: 1px solid var(--border); font-size: 0.75rem; color: var(--text-dim); font-family: var(--font-mono); }
+    @media (max-width: 600px) { .hero { padding: 2rem 1.25rem; } .hero h1 { font-size: 1.4rem; } .content { padding: 2rem 1.25rem; } .highlights { grid-template-columns: 1fr; } .meta { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('es')">ES</button>
+  </div>
+  <div class="back">
+    <a href="../index.html" data-lang="en">← Portfolio</a>
+    <a href="../index.html" data-lang="es">← Portafolio</a>
+  </div>
+  <header class="hero">
+    <div class="hero-label" data-lang="en">Case Study</div>
+    <div class="hero-label" data-lang="es">Caso de Estudio</div>
+    <h1 data-lang="en">Social Benefits Calculation Systematization</h1>
+    <h1 data-lang="es">Sistematización del Cálculo de Prestaciones Sociales</h1>
+    <div class="hero-org" data-lang="en">PetroOrinoco / OPSU — Cuba-Venezuela Technology Cooperation Agreement</div>
+    <div class="hero-org" data-lang="es">PetroOrinoco / OPSU — Convenio de Cooperación Tecnológica Cuba-Venezuela</div>
+    <div class="meta" data-lang="en">
+      <div><div class="meta-label">Role</div><div class="meta-value">Business Analyst — Domain Expert & Requirements Bridge</div></div>
+      <div><div class="meta-label">Year</div><div class="meta-value">2011</div></div>
+      <div><div class="meta-label">Type</div><div class="meta-value">Business Process Systematization</div></div>
+      <div><div class="meta-label">Context</div><div class="meta-value">Cross-cultural dev team with zero domain knowledge</div></div>
+    </div>
+    <div class="meta" data-lang="es">
+      <div><div class="meta-label">Rol</div><div class="meta-value">Analista de Negocios — Experto de Dominio & Puente de Requerimientos</div></div>
+      <div><div class="meta-label">Año</div><div class="meta-value">2011</div></div>
+      <div><div class="meta-label">Tipo</div><div class="meta-value">Sistematización de Procesos de Negocio</div></div>
+      <div><div class="meta-label">Contexto</div><div class="meta-value">Equipo de desarrollo extranjero sin conocimiento del dominio</div></div>
+    </div>
+  </header>
+  <div class="content">
+    <section>
+      <h2 data-lang="en">At a Glance</h2>
+      <h2 data-lang="es">Resumen</h2>
+      <div class="highlights" data-lang="en">
+        <div class="highlight-card"><div class="highlight-num">6</div><div class="highlight-desc">Standardized calculation formats designed</div></div>
+        <div class="highlight-card"><div class="highlight-num">3</div><div class="highlight-desc">Legal regimes mapped (1975, 1991 LOT, 1997 LOT)</div></div>
+        <div class="highlight-card"><div class="highlight-num">36+</div><div class="highlight-desc">Years of interest rate history incorporated (BCV rates)</div></div>
+        <div class="highlight-card"><div class="highlight-num">1</div><div class="highlight-desc">Business analyst bridging Cuban devs and Venezuelan labor law</div></div>
+      </div>
+      <div class="highlights" data-lang="es">
+        <div class="highlight-card"><div class="highlight-num">6</div><div class="highlight-desc">Formatos de cálculo estandarizados diseñados</div></div>
+        <div class="highlight-card"><div class="highlight-num">3</div><div class="highlight-desc">Regímenes legales mapeados (1975, LOT 1991, LOT 1997)</div></div>
+        <div class="highlight-card"><div class="highlight-num">36+</div><div class="highlight-desc">Años de historial de tasas de interés incorporados (tasas BCV)</div></div>
+        <div class="highlight-card"><div class="highlight-num">1</div><div class="highlight-desc">Analista de negocios conectando devs cubanos con ley laboral venezolana</div></div>
+      </div>
+    </section>
+    <section>
+      <h2 data-lang="en">Challenge</h2>
+      <h2 data-lang="es">Desafío</h2>
+      <p data-lang="en">Under the Cuba-Venezuela technology cooperation agreement, a Cuban development team had been contracted to build a system for calculating prestaciones sociales (social benefits/severance pay) for all national university employees. The problem: the Cuban team had never encountered Venezuelan labor law, had no concept of prestaciones sociales as a financial instrument, and had never worked with interest rate calculations on accrued benefits. The business model they needed to systematize didn't exist in their professional experience.</p>
+      <p data-lang="en">Venezuelan prestaciones sociales are uniquely complex: benefits accrue under multiple overlapping legal regimes (CNU Resolution 1975, LOT 1991, LOT 1997), each with different calculation rules. Interest must be computed using Central Bank of Venezuela (BCV) published rates — weighted by the number of days each rate was in effect. Moratorium interest follows separate Supreme Court rulings. Advances against accrued benefits must be deducted at the exact date of payment, not at period-end. The system had to handle active employees, retirees, pensioners, and deceased workers' estates going back decades.</p>
+      <p data-lang="es">Bajo el convenio de cooperación tecnológica Cuba-Venezuela, un equipo de desarrollo cubano fue contratado para construir un sistema de cálculo de prestaciones sociales para todo el personal universitario nacional. El problema: el equipo cubano nunca había trabajado con la legislación laboral venezolana, no tenía concepto de las prestaciones sociales como instrumento financiero, y nunca había trabajado con cálculos de tasas de interés sobre beneficios acumulados. El modelo de negocio que necesitaban sistematizar no existía en su experiencia profesional.</p>
+      <p data-lang="es">Las prestaciones sociales venezolanas son particularmente complejas: los beneficios se acumulan bajo múltiples regímenes legales superpuestos (Resolución CNU 1975, LOT 1991, LOT 1997), cada uno con reglas de cálculo diferentes. Los intereses deben computarse usando tasas publicadas por el Banco Central de Venezuela (BCV) — ponderadas por el número de días que cada tasa estuvo vigente. Los intereses moratorios siguen sentencias separadas del Tribunal Supremo de Justicia. Los anticipos contra prestaciones acumuladas deben deducirse en la fecha exacta de pago, no al final del período. El sistema debía manejar empleados activos, jubilados, pensionados y causahabientes de trabajadores fallecidos con décadas de antigüedad.</p>
+    </section>
+    <section>
+      <h2 data-lang="en">Approach</h2>
+      <h2 data-lang="es">Enfoque</h2>
+      <p data-lang="en">I was pulled from ProFE to serve as the sole business analyst on this project — the only person who could bridge the gap between Venezuelan HR/labor law specialists and the Cuban development team. My job was to learn the entire prestaciones sociales domain from the subject matter experts (labor lawyers, HR directors, finance officers), decompose it into computable business rules, and produce documentation that developers with zero domain context could implement correctly.</p>
+      <p data-lang="en">I created 6 standardized calculation formats with detailed instructional documents for each, covering every scenario from initial accrual through moratorium interest. I also produced instructional guides for each of the three legal regimes, process certification indicators, and a reception protocol for validating calculation outputs. Every document had to be precise enough that a developer who had never heard of "prestaciones sociales" could implement the math correctly.</p>
+      <p data-lang="es">Me sacaron de ProFE para servir como único analista de negocios en este proyecto — la única persona que podía cerrar la brecha entre los especialistas venezolanos en derecho laboral/RRHH y el equipo de desarrollo cubano. Mi trabajo fue aprender todo el dominio de prestaciones sociales de los expertos en la materia (abogados laboralistas, directores de RRHH, oficiales de finanzas), descomponerlo en reglas de negocio computables, y producir documentación que desarrolladores sin contexto del dominio pudieran implementar correctamente.</p>
+      <p data-lang="es">Creé 6 formatos de cálculo estandarizados con documentos instructivos detallados para cada uno, cubriendo cada escenario desde la acumulación inicial hasta los intereses moratorios. También produje guías instructivas para cada uno de los tres regímenes legales, indicadores de certificación de procesos, y un protocolo de recepción para validar los resultados de cálculo. Cada documento debía ser lo suficientemente preciso para que un desarrollador que nunca hubiera oído hablar de "prestaciones sociales" pudiera implementar la matemática correctamente.</p>
+    </section>
+    <section>
+      <h2 data-lang="en">Key Contributions</h2>
+      <h2 data-lang="es">Contribuciones Clave</h2>
+      <div class="decision" data-lang="en">
+        <div class="decision-title">Decomposed 36 years of labor law into computable rules</div>
+        <p>Mapped three overlapping legal regimes into discrete calculation rules: pre-1975 accrual with legal interest, 1975–1997 under CNU Resolution 269 with BCV passive average rates, and post-1997 under LOT Article 108(c) with BCV active-passive rates. Each regime had different capitalization rules, advance deduction timing, and moratorium interest treatment — all documented as unambiguous formulas.</p>
+      </div>
+      <div class="decision" data-lang="es">
+        <div class="decision-title">Descompuse 36 años de ley laboral en reglas computables</div>
+        <p>Mapeé tres regímenes legales superpuestos en reglas de cálculo discretas: acumulación pre-1975 con interés legal, 1975–1997 bajo Resolución CNU 269 con tasas pasivas promedio BCV, y post-1997 bajo LOT Artículo 108(c) con tasas activas-pasivas BCV. Cada régimen tenía diferentes reglas de capitalización, temporalidad de deducción de anticipos y tratamiento de intereses moratorios — todo documentado como fórmulas inequívocas.</p>
+      </div>
+      <div class="decision" data-lang="en">
+        <div class="decision-title">Cross-cultural requirements translation</div>
+        <p>The Cuban development team had strong technical skills but zero context for a financial instrument that doesn't exist in Cuban labor law. I had to build their domain understanding from scratch — not just documenting what to calculate, but why each rule exists, what legal precedent drives it, and what validation checks would catch calculation errors. This was requirements engineering as adult education.</p>
+      </div>
+      <div class="decision" data-lang="es">
+        <div class="decision-title">Traducción de requerimientos transcultural</div>
+        <p>El equipo de desarrollo cubano tenía sólidas habilidades técnicas pero cero contexto sobre un instrumento financiero que no existe en la legislación laboral cubana. Tuve que construir su comprensión del dominio desde cero — no solo documentar qué calcular, sino por qué existe cada regla, qué precedente legal la impulsa, y qué verificaciones de validación detectarían errores de cálculo. Fue ingeniería de requerimientos como educación para adultos.</p>
+      </div>
+      <div class="decision" data-lang="en">
+        <div class="decision-title">Process certification framework</div>
+        <p>Designed process and result indicators for certifying that the systematized calculations matched manual outputs — creating a validation framework that both the development team and the university HR departments could use to verify correctness before go-live.</p>
+      </div>
+      <div class="decision" data-lang="es">
+        <div class="decision-title">Marco de certificación de procesos</div>
+        <p>Diseñé indicadores de proceso y resultado para certificar que los cálculos sistematizados coincidieran con las salidas manuales — creando un marco de validación que tanto el equipo de desarrollo como los departamentos de RRHH universitarios pudieran usar para verificar la correctitud antes del despliegue.</p>
+      </div>
+    </section>
+    <section>
+      <h2 data-lang="en">Deliverables</h2>
+      <h2 data-lang="es">Entregables</h2>
+      <p data-lang="en">6 standardized Excel calculation formats (one per scenario: active employees under 1991 regime, active employees under 1997 regime, moratorium interest, advances reconciliation, and others). 6 detailed instruction documents per format. 2 master instructional guides covering the complete interest calculation methodology for each legal regime. Process certification indicators. Result validation indicators. Reception protocol for output verification. Interest rate presentation for stakeholder alignment.</p>
+      <p data-lang="es">6 formatos de cálculo estandarizados en Excel (uno por escenario: empleados activos bajo régimen 1991, empleados activos bajo régimen 1997, intereses moratorios, conciliación de anticipos, entre otros). 6 documentos de instrucciones detalladas por formato. 2 guías instructivas maestras cubriendo la metodología completa de cálculo de intereses para cada régimen legal. Indicadores de certificación de procesos. Indicadores de validación de resultados. Protocolo de recepción para verificación de resultados. Presentación de tasas de interés para alineación de stakeholders.</p>
+      <div class="tags">
+        <span class="tag">Business Analysis</span>
+        <span class="tag">Requirements Engineering</span>
+        <span class="tag">Labor Law</span>
+        <span class="tag">Financial Calculations</span>
+        <span class="tag">Interest Rates</span>
+        <span class="tag">Process Documentation</span>
+        <span class="tag">Cross-cultural Teams</span>
+        <span class="tag">HR Systems</span>
+        <span class="tag">Validation Frameworks</span>
+      </div>
+    </section>
+    <section>
+      <h2 data-lang="en">Outcome & Reflection</h2>
+      <h2 data-lang="es">Resultado y Reflexión</h2>
+      <p data-lang="en">This project was a sharp departure from infrastructure work — and exactly the kind of challenge that proves the value of a generalist technical leader. The subject matter experts knew the law cold but couldn't express it as computable logic. The developers could build anything but didn't know what to build. I was the translation layer between two worlds that couldn't communicate directly.</p>
+      <p data-lang="en">The experience taught me that business analysis at its core is the same skill as infrastructure design: you decompose a complex system into discrete, testable components with clear interfaces between them. Whether those components are servers and network links or legal regimes and interest rate formulas, the discipline is identical. This project directly informed my later ERP implementation work at the Vargas Mayoralty, where the same pattern — complex regulatory requirements, multiple stakeholders, and a development team that needs the domain explained to them — repeated at larger scale.</p>
+      <p data-lang="es">Este proyecto fue un giro brusco respecto al trabajo de infraestructura — y exactamente el tipo de desafío que demuestra el valor de un líder técnico generalista. Los expertos en la materia conocían la ley a la perfección pero no podían expresarla como lógica computable. Los desarrolladores podían construir cualquier cosa pero no sabían qué construir. Yo fui la capa de traducción entre dos mundos que no podían comunicarse directamente.</p>
+      <p data-lang="es">La experiencia me enseñó que el análisis de negocios en su esencia es la misma habilidad que el diseño de infraestructura: descompones un sistema complejo en componentes discretos, probables, con interfaces claras entre ellos. Ya sean servidores y enlaces de red o regímenes legales y fórmulas de tasas de interés, la disciplina es idéntica. Este proyecto informó directamente mi posterior implementación de ERP en la Alcaldía de Vargas, donde el mismo patrón — requerimientos regulatorios complejos, múltiples stakeholders, y un equipo de desarrollo que necesita que le expliquen el dominio — se repitió a mayor escala.</p>
+    </section>
+  </div>
+  <footer class="footer">Hector Capriles · South Florida · 2026</footer>
+  <script>
+    function setLang(l) { document.body.classList.toggle('es', l === 'es'); document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent.trim().toLowerCase() === l)); try { localStorage.setItem('portfolio-lang', l); } catch(e) {} }
+    try { if (localStorage.getItem('portfolio-lang') === 'es') setLang('es'); } catch(e) {}
+  </script>
+</body>
+</html>

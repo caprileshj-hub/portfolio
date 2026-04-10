@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Board Governance Database — Hector Capriles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #0a0f14; --surface: #111920; --border: #1e2a35; --accent: #2dd4bf; --accent-dim: rgba(45,212,191,0.12); --text: #e2e8f0; --text-muted: #8899a8; --text-dim: #4a5e6f; --font-body: 'DM Sans', sans-serif; --font-mono: 'Space Mono', monospace; }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; } a:hover { opacity: .8; }
+    .lang-toggle { position: fixed; top: 1.25rem; right: 1.5rem; display: flex; font-family: var(--font-mono); font-size: 0.7rem; z-index: 100; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+    .lang-btn { background: var(--surface); color: var(--text-dim); border: none; padding: 0.4rem 0.75rem; cursor: pointer; transition: all .2s; }
+    .lang-btn.active { background: var(--accent-dim); color: var(--accent); } .lang-btn:hover { color: var(--accent); }
+    [data-lang="es"] { display: none !important; } body.es [data-lang="en"] { display: none !important; } body.es [data-lang="es"] { display: block !important; }
+    .back { max-width: 800px; margin: 0 auto; padding: 2rem 2rem 0; }
+    .back a { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); border-bottom: 1px solid var(--border); padding-bottom: 2px; } .back a:hover { color: var(--accent); border-color: var(--accent); }
+    .hero { max-width: 800px; margin: 0 auto; padding: 3rem 2rem 2.5rem; border-bottom: 1px solid var(--border); }
+    .hero-label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+    .hero h1 { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    .hero-org { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+    .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+    .meta-label { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 0.3rem; }
+    .meta-value { font-size: 0.92rem; color: var(--text-muted); }
+    .content { max-width: 800px; margin: 0 auto; padding: 2.5rem 2rem; }
+    .content section { margin-bottom: 2.5rem; }
+    .content h2 { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border); }
+    .content p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .tag { font-family: var(--font-mono); font-size: 0.65rem; background: var(--accent-dim); color: var(--accent); padding: 0.2rem 0.6rem; border-radius: 3px; }
+    .footer { max-width: 800px; margin: 0 auto; padding: 2rem 2rem 3rem; border-top: 1px solid var(--border); font-size: 0.75rem; color: var(--text-dim); font-family: var(--font-mono); }
+    @media (max-width: 600px) { .hero { padding: 2rem 1.25rem; } .hero h1 { font-size: 1.4rem; } .content { padding: 2rem 1.25rem; } }
+  </style>
+</head>
+<body>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('es')">ES</button>
+  </div>
+  <div class="back">
+    <a href="../index.html" data-lang="en">← Portfolio</a>
+    <a href="../index.html" data-lang="es">← Portafolio</a>
+  </div>
+  <header class="hero">
+    <div class="hero-label" data-lang="en">Case Study</div>
+    <div class="hero-label" data-lang="es">Caso de Estudio</div>
+    <h1 data-lang="en">Board Governance Database System</h1>
+    <h1 data-lang="es">Sistema de Base de Datos para Gobernanza de Junta Directiva</h1>
+    <div class="hero-org" data-lang="en">EDELCA — Electrificación del Caroní, C.A. (now CORPOELEC)</div>
+    <div class="hero-org" data-lang="es">EDELCA — Electrificación del Caroní, C.A. (hoy CORPOELEC)</div>
+    <div class="meta" data-lang="en">
+      <div><div class="meta-label">Role</div><div class="meta-value">Database Developer</div></div>
+      <div><div class="meta-label">Period</div><div class="meta-value">~1998–2005</div></div>
+      <div><div class="meta-label">Type</div><div class="meta-value">Relational Database Development</div></div>
+      <div><div class="meta-label">Platform</div><div class="meta-value">FileMaker Pro 5</div></div>
+    </div>
+    <div class="meta" data-lang="es">
+      <div><div class="meta-label">Rol</div><div class="meta-value">Desarrollador de Base de Datos</div></div>
+      <div><div class="meta-label">Período</div><div class="meta-value">~1998–2005</div></div>
+      <div><div class="meta-label">Tipo</div><div class="meta-value">Desarrollo de Base de Datos Relacional</div></div>
+      <div><div class="meta-label">Plataforma</div><div class="meta-value">FileMaker Pro 5</div></div>
+    </div>
+  </header>
+  <div class="content">
+    <section>
+      <h2 data-lang="en">Overview</h2>
+      <h2 data-lang="es">Descripción</h2>
+      <p data-lang="en">My first professional development work. EDELCA — Venezuela's national hydroelectric company, operator of the Guri Dam and one of the largest state enterprises — contracted a consulting engagement to systematize its board of directors' governance processes. My mother built the board meeting agenda database; I developed the resolutions tracking database and linked the two systems, creating a relational workflow from agenda item to formal resolution. I also built a separate database for tracking board member per diem payments (dietas).</p>
+      <p data-lang="en">The three interconnected FileMaker Pro 5 databases covered the full lifecycle of board governance: scheduling and agenda management, resolution tracking and archiving, and compensation processing. This was enterprise data management applied to corporate governance at a company responsible for the majority of Venezuela's electricity generation.</p>
+      <p data-lang="es">Mi primer trabajo profesional de desarrollo. EDELCA — la empresa nacional de hidroelectricidad de Venezuela, operadora de la Represa del Guri y una de las mayores empresas del Estado — contrató un servicio de consultoría para sistematizar los procesos de gobernanza de su junta directiva. Mi madre construyó la base de datos de agendas de las reuniones de junta; yo desarrollé la base de datos de seguimiento de resoluciones y vinculé los dos sistemas, creando un flujo de trabajo relacional desde punto de agenda hasta resolución formal. También construí una base de datos separada para el seguimiento de pagos de dietas a los miembros de la junta.</p>
+      <p data-lang="es">Las tres bases de datos interconectadas en FileMaker Pro 5 cubrían el ciclo completo de gobernanza de junta: gestión de agendas y programación, seguimiento y archivo de resoluciones, y procesamiento de compensaciones. Fue gestión de datos empresariales aplicada a gobernanza corporativa en una empresa responsable de la mayor parte de la generación eléctrica de Venezuela.</p>
+    </section>
+    <section>
+      <h2 data-lang="en">Significance</h2>
+      <h2 data-lang="es">Significado</h2>
+      <p data-lang="en">This project is included not for its technical complexity but for what it reveals about the trajectory that followed. The core pattern — taking an unstructured business process, decomposing it into data relationships, and building a system that enforces workflow logic — is the same skill that later drove the PetroOrinoco business analysis, the SIGESP ERP implementations at Fundayacucho and Vargas, and every infrastructure architecture I've designed since. The tools changed; the thinking didn't.</p>
+      <p data-lang="es">Este proyecto se incluye no por su complejidad técnica sino por lo que revela sobre la trayectoria que siguió. El patrón central — tomar un proceso de negocio no estructurado, descomponerlo en relaciones de datos y construir un sistema que imponga lógica de flujo de trabajo — es la misma habilidad que después impulsó el análisis de negocios en PetroOrinoco, las implementaciones de ERP SIGESP en Fundayacucho y Vargas, y cada arquitectura de infraestructura que he diseñado desde entonces. Las herramientas cambiaron; el pensamiento no.</p>
+      <div class="tags">
+        <span class="tag">FileMaker Pro</span>
+        <span class="tag">Database Design</span>
+        <span class="tag">Corporate Governance</span>
+        <span class="tag">Relational Data</span>
+        <span class="tag">EDELCA</span>
+      </div>
+    </section>
+  </div>
+  <footer class="footer">Hector Capriles · South Florida · 2026</footer>
+  <script>
+    function setLang(l) { document.body.classList.toggle('es', l === 'es'); document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent.trim().toLowerCase() === l)); try { localStorage.setItem('portfolio-lang', l); } catch(e) {} }
+    try { if (localStorage.getItem('portfolio-lang') === 'es') setLang('es'); } catch(e) {}
+  </script>
+</body>
+</html>

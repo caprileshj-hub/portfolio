@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProFE Distance Education Platform — Hector Capriles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #0a0f14; --surface: #111920; --border: #1e2a35; --accent: #2dd4bf; --accent-dim: rgba(45,212,191,0.12); --text: #e2e8f0; --text-muted: #8899a8; --text-dim: #4a5e6f; --font-body: 'DM Sans', sans-serif; --font-mono: 'Space Mono', monospace; }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; } a:hover { opacity: .8; }
+    .lang-toggle { position: fixed; top: 1.25rem; right: 1.5rem; display: flex; font-family: var(--font-mono); font-size: 0.7rem; z-index: 100; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+    .lang-btn { background: var(--surface); color: var(--text-dim); border: none; padding: 0.4rem 0.75rem; cursor: pointer; transition: all .2s; }
+    .lang-btn.active { background: var(--accent-dim); color: var(--accent); } .lang-btn:hover { color: var(--accent); }
+    [data-lang="es"] { display: none !important; } body.es [data-lang="en"] { display: none !important; } body.es [data-lang="es"] { display: block !important; }
+    .back { max-width: 800px; margin: 0 auto; padding: 2rem 2rem 0; }
+    .back a { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); border-bottom: 1px solid var(--border); padding-bottom: 2px; } .back a:hover { color: var(--accent); border-color: var(--accent); }
+    .hero { max-width: 800px; margin: 0 auto; padding: 3rem 2rem 2.5rem; border-bottom: 1px solid var(--border); }
+    .hero-label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+    .hero h1 { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    .hero-org { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+    .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+    .meta-label { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 0.3rem; }
+    .meta-value { font-size: 0.92rem; color: var(--text-muted); }
+    .content { max-width: 800px; margin: 0 auto; padding: 2.5rem 2rem; }
+    .content section { margin-bottom: 2.5rem; }
+    .content h2 { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border); }
+    .content p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; }
+    .highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+    .highlight-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1.25rem 1.5rem; }
+    .highlight-num { font-family: var(--font-mono); font-size: 1.5rem; font-weight: 700; color: var(--accent); margin-bottom: 0.2rem; }
+    .highlight-desc { font-size: 0.8rem; color: var(--text-muted); }
+    .decision { background: var(--surface); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+    .decision-title { font-weight: 600; font-size: 0.92rem; color: var(--text); margin-bottom: 0.4rem; }
+    .decision p { margin-bottom: 0; font-size: 0.88rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .tag { font-family: var(--font-mono); font-size: 0.65rem; background: var(--accent-dim); color: var(--accent); padding: 0.2rem 0.6rem; border-radius: 3px; }
+    .footer { max-width: 800px; margin: 0 auto; padding: 2rem 2rem 3rem; border-top: 1px solid var(--border); font-size: 0.75rem; color: var(--text-dim); font-family: var(--font-mono); }
+    @media (max-width: 600px) { .hero { padding: 2rem 1.25rem; } .hero h1 { font-size: 1.4rem; } .content { padding: 2rem 1.25rem; } .highlights { grid-template-columns: 1fr; } .meta { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('es')">ES</button>
+  </div>
+  <div class="back">
+    <a href="../index.html" data-lang="en">← Portfolio</a>
+    <a href="../index.html" data-lang="es">← Portafolio</a>
+  </div>
+  <header class="hero">
+    <div class="hero-label" data-lang="en">Case Study</div>
+    <div class="hero-label" data-lang="es">Caso de Estudio</div>
+    <h1 data-lang="en">Distance Education Technology Platform — ProFE</h1>
+    <h1 data-lang="es">Plataforma Tecnológica de Educación a Distancia — ProFE</h1>
+    <div class="hero-org" data-lang="en">ProFE / OPSU — National University Admissions Office, Venezuela</div>
+    <div class="hero-org" data-lang="es">ProFE / OPSU — Oficina de Planificación del Sector Universitario, Venezuela</div>
+    <div class="meta" data-lang="en">
+      <div><div class="meta-label">Role</div><div class="meta-value">Sole IT Lead — Architecture, Implementation & Documentation</div></div>
+      <div><div class="meta-label">Year</div><div class="meta-value">2012–2013</div></div>
+      <div><div class="meta-label">Type</div><div class="meta-value">Platform Architecture & Interinstitutional Coordination</div></div>
+      <div><div class="meta-label">Context</div><div class="meta-value">One-person IT in a non-technical office</div></div>
+    </div>
+    <div class="meta" data-lang="es">
+      <div><div class="meta-label">Rol</div><div class="meta-value">Único Líder TI — Arquitectura, Implementación y Documentación</div></div>
+      <div><div class="meta-label">Año</div><div class="meta-value">2012–2013</div></div>
+      <div><div class="meta-label">Tipo</div><div class="meta-value">Arquitectura de Plataforma y Coordinación Interinstitucional</div></div>
+      <div><div class="meta-label">Contexto</div><div class="meta-value">Único técnico en una oficina no técnica</div></div>
+    </div>
+  </header>
+  <div class="content">
+    <section>
+      <h2 data-lang="en">At a Glance</h2>
+      <h2 data-lang="es">Resumen</h2>
+      <div class="highlights" data-lang="en">
+        <div class="highlight-card"><div class="highlight-num">4</div><div class="highlight-desc">Distributed platform components across 3 institutions</div></div>
+        <div class="highlight-card"><div class="highlight-num">1</div><div class="highlight-desc">Technical person in the entire program</div></div>
+        <div class="highlight-card"><div class="highlight-num">0</div><div class="highlight-desc">Additional budget — leveraged existing memberships</div></div>
+        <div class="highlight-card"><div class="highlight-num">5</div><div class="highlight-desc">Design criteria: availability, security, FOSS, compliance, simplicity</div></div>
+      </div>
+      <div class="highlights" data-lang="es">
+        <div class="highlight-card"><div class="highlight-num">4</div><div class="highlight-desc">Componentes distribuidos en 3 instituciones</div></div>
+        <div class="highlight-card"><div class="highlight-num">1</div><div class="highlight-desc">Persona técnica en todo el programa</div></div>
+        <div class="highlight-card"><div class="highlight-num">0</div><div class="highlight-desc">Presupuesto adicional — uso de membresías existentes</div></div>
+        <div class="highlight-card"><div class="highlight-num">5</div><div class="highlight-desc">Criterios: disponibilidad, seguridad, FOSS, normativa, simplicidad</div></div>
+      </div>
+    </section>
+    <section>
+      <h2 data-lang="en">Challenge</h2>
+      <h2 data-lang="es">Desafío</h2>
+      <p data-lang="en">ProFE (Programa de Fomento de la Educación Universitaria) was responsible for promoting and setting policy for distance education across Venezuela's university system — but its own technology infrastructure was a mess. Undocumented Moodle and Joomla installations were scattered across servers with no clear ownership. Audit logs revealed unauthorized access attempts that I reported to VenCERT (Venezuela's national CERT). The entire staff consisted of content and pedagogy specialists — I was the only person with technical infrastructure skills in the program.</p>
+      <p data-lang="en">The operational environment was hostile even for routine tasks: OPSU's firewall blocked management ports, forcing me to administer the production server from my home computer for 16 days while waiting for a support ticket to be resolved. When someone accidentally deleted the /var partition on the production server in October 2012 — taking the entire platform offline — I drove to San Carlos, Cojedes state, to stand up an emergency contingency server at the Universidad Deportiva del Sur, restoring the platform from the previous day's backup within days.</p>
+      <p data-lang="en">The program had no dedicated IT budget, limited server resources, and needed to serve as a reference platform for universities nationwide while complying with upcoming national standards (the same NT CNTI 03:2012 I had co-authored).</p>
+      <p data-lang="es">ProFE (Programa de Fomento de la Educación Universitaria) era responsable de promover y establecer políticas para la educación a distancia en todo el sistema universitario venezolano — pero su propia infraestructura tecnológica era un desastre. Instalaciones no documentadas de Moodle y Joomla estaban dispersas en servidores sin responsable claro. Los registros de auditoría revelaron intentos de acceso no autorizado que reporté a VenCERT (el CERT nacional de Venezuela). Todo el personal eran especialistas en contenidos y pedagogía — yo era la única persona con competencias técnicas de infraestructura en el programa.</p>
+      <p data-lang="es">El entorno operativo era hostil incluso para tareas rutinarias: el cortafuegos de OPSU bloqueaba los puertos de gestión, obligándome a administrar el servidor de producción desde mi computadora personal en casa durante 16 días mientras esperaba la resolución de un ticket de soporte. Cuando alguien eliminó accidentalmente la partición /var del servidor de producción en octubre de 2012 — dejando toda la plataforma fuera de línea — me trasladé hasta San Carlos, estado Cojedes, para levantar un servidor de contingencia de emergencia en la Universidad Deportiva del Sur, restaurando la plataforma desde el respaldo del día anterior en cuestión de días.</p>
+      <p data-lang="es">El programa no tenía presupuesto TI dedicado, recursos de servidores limitados, y necesitaba servir como plataforma de referencia para las universidades del país cumpliendo con la normativa nacional próxima a aprobarse (la misma NT CNTI 03:2012 que yo había co-autorado).</p>
+    </section>
+    <section>
+      <h2 data-lang="en">Approach</h2>
+      <h2 data-lang="es">Enfoque</h2>
+      <p data-lang="en">I audited every existing IT resource across ProFE, OPSU, the Ministry (MPPEU), and state providers (CANTV, CENIT), then designed a distributed architecture that maximized availability and security without spending a single additional bolivar. The solution leveraged OPSU's existing high-availability server cluster (idle 9 months per year), REACCIUN's hosting membership, and CENIT's data center — redistributing workloads to match each provider's strengths.</p>
+      <p data-lang="en">I also established clear responsibility boundaries: CTSI (OPSU's IT unit) managed operating systems and databases, CENIT handled network security and hosting, and ProFE's technical lead (me) focused exclusively on application-layer deployment. This separation was critical given the team's lack of sysadmin knowledge — it eliminated the risk of well-meaning content staff breaking production systems.</p>
+      <p data-lang="es">Audité cada recurso TI existente en ProFE, OPSU, el Ministerio (MPPEU) y los proveedores del Estado (CANTV, CENIT), y luego diseñé una arquitectura distribuida que maximizaba disponibilidad y seguridad sin gastar un solo bolívar adicional. La solución aprovechó el clúster de alta disponibilidad de OPSU (inactivo 9 meses al año), la membresía de hosting de REACCIUN y el centro de datos de CENIT — redistribuyendo cargas de trabajo según las fortalezas de cada proveedor.</p>
+      <p data-lang="es">También establecí límites claros de responsabilidad: CTSI (unidad TI de OPSU) gestionaba sistemas operativos y bases de datos, CENIT manejaba seguridad de red y hosting, y el líder técnico de ProFE (yo) se enfocaba exclusivamente en despliegue a nivel de aplicación. Esta separación era crítica dada la falta de conocimiento sysadmin del equipo — eliminaba el riesgo de que personal de contenidos bien intencionado rompiera sistemas en producción.</p>
+    </section>
+    <section>
+      <h2 data-lang="en">Key Decisions</h2>
+      <h2 data-lang="es">Decisiones Clave</h2>
+      <div class="decision" data-lang="en">
+        <div class="decision-title">Distributed architecture across three institutions at zero cost</div>
+        <p>Designed a 4-component platform split across REACCIUN (public LMS on high-availability cluster), OPSU-CTSI (CMS portal and internal LMS on existing cluster), a dedicated multimedia server (streaming, videoconference — kept bare-metal to avoid audio/video desync from virtualization), and a backup/testing server (virtualized for multi-environment testing). All hosted in existing data centers under existing agreements.</p>
+      </div>
+      <div class="decision" data-lang="es">
+        <div class="decision-title">Arquitectura distribuida en tres instituciones a costo cero</div>
+        <p>Diseñé una plataforma de 4 componentes distribuida entre REACCIUN (LMS público en clúster de alta disponibilidad), OPSU-CTSI (portal CMS y LMS interno en clúster existente), un servidor multimedia dedicado (streaming, videoconferencia — bare-metal para evitar desincronía audio/video por virtualización) y un servidor de respaldo/pruebas (virtualizado para testing multi-ambiente). Todo alojado en centros de datos existentes bajo acuerdos vigentes.</p>
+      </div>
+      <div class="decision" data-lang="en">
+        <div class="decision-title">Security delegation after incident response</div>
+        <p>After discovering unauthorized access attempts in the server auth logs (reported to VenCERT), I hardened Apache with virtual host URL masking to hide internal directory structures, deployed CAPTCHA on all Joomla and Moodle registration forms, implemented automated daily backups via cron jobs, and submitted portals for W3C standards certification. But I also made the strategic decision to delegate all OS-level and network security to CTSI and CENIT rather than try to build security competency in a content-focused office — recognizing that the weakest link was human, not technological.</p>
+      </div>
+      <div class="decision" data-lang="es">
+        <div class="decision-title">Delegación de seguridad tras respuesta a incidente</div>
+        <p>Tras descubrir intentos de acceso no autorizado en los registros auth del servidor (reportados a VenCERT), reforcé Apache con enmascaramiento de URL mediante hosts virtuales para ocultar estructuras internas de directorios, implementé CAPTCHA en todos los formularios de registro de Joomla y Moodle, configuré respaldos diarios automatizados vía cron, y envié los portales para certificación de estándares W3C. Pero también tomé la decisión estratégica de delegar toda la seguridad a nivel de SO y red a CTSI y CENIT en lugar de intentar construir competencia de seguridad en una oficina enfocada en contenidos — reconociendo que el eslabón más débil era humano, no tecnológico.</p>
+      </div>
+      <div class="decision" data-lang="en">
+        <div class="decision-title">Bare-metal for multimedia, virtualization for testing</div>
+        <p>Applied virtualization selectively: the backup/testing server used VMs for multi-environment flexibility, but the multimedia server stayed bare-metal after research showed that hypervisor overhead caused audio/video desynchronization in streaming and videoconference workloads. This decision prioritized end-user experience over operational convenience.</p>
+      </div>
+      <div class="decision" data-lang="es">
+        <div class="decision-title">Bare-metal para multimedia, virtualización para pruebas</div>
+        <p>Apliqué virtualización selectivamente: el servidor de respaldo/pruebas usaba VMs para flexibilidad multi-ambiente, pero el servidor multimedia se mantuvo bare-metal porque la investigación mostró que la sobrecarga del hypervisor causaba desincronización audio/video en streaming y videoconferencia. Esta decisión priorizó la experiencia del usuario final sobre la conveniencia operativa.</p>
+      </div>
+    </section>
+    <section>
+      <h2 data-lang="en">Technical Scope</h2>
+      <h2 data-lang="es">Alcance Técnico</h2>
+      <p data-lang="en">Platform stack: Joomla 2.5 (CMS), Moodle 2.3/2.4 (LMS), MySQL, PHP, Secure FTP, phpMyAdmin, HTML5 content delivery, native IPv6 via REACCIUN. Infrastructure: OPSU high-availability web cluster, REACCIUN web cluster and hosting services, dedicated bare-metal multimedia server (streaming/videoconference), virtualized backup and testing server. Security model: CTSI handled OS-level administration and root access, CENIT managed network security and hosting security, ProFE staff restricted to application-layer access with personalized admin accounts (no root).</p>
+      <p data-lang="es">Stack de plataforma: Joomla 2.5 (CMS), Moodle 2.3/2.4 (LMS), MySQL, PHP, Secure FTP, phpMyAdmin, entrega de contenidos HTML5, IPv6 nativo vía REACCIUN. Infraestructura: clúster web de alta disponibilidad de OPSU, clúster web y servicios de hosting de REACCIUN, servidor multimedia bare-metal dedicado (streaming/videoconferencia), servidor virtualizado de respaldo y pruebas. Modelo de seguridad: CTSI gestionaba administración a nivel de SO y acceso root, CENIT manejaba seguridad de red y hosting, personal de ProFE restringido a acceso a nivel de aplicación con cuentas admin personalizadas (sin root).</p>
+      <div class="tags">
+        <span class="tag">Moodle</span>
+        <span class="tag">Joomla</span>
+        <span class="tag">High Availability</span>
+        <span class="tag">IPv6</span>
+        <span class="tag">Streaming</span>
+        <span class="tag">Virtualization</span>
+        <span class="tag">FOSS</span>
+        <span class="tag">Incident Response</span>
+        <span class="tag">IT Governance</span>
+      </div>
+    </section>
+    <section>
+      <h2 data-lang="en">Outcome & Reflection</h2>
+      <h2 data-lang="es">Resultado y Reflexión</h2>
+      <p data-lang="en">This project was an exercise in doing the most with the least. With no budget, no team, and an inherited mess of undocumented systems, I designed a platform architecture that met national standards, achieved high availability through interinstitutional resource sharing, and established clear governance boundaries that protected production systems from well-intentioned but technically unskilled colleagues.</p>
+      <p data-lang="en">The experience sharpened two skills I've relied on since: the ability to audit fragmented IT environments and design coherent architectures from existing resources, and the discipline to delegate security to specialists rather than assume it can be handled in-house when the expertise isn't there. Being the sole technical person in a non-technical organization is a particular kind of leadership — you can't escalate, you can't delegate, you have to design systems that are resilient to the people who will use them.</p>
+      <p data-lang="es">Este proyecto fue un ejercicio de hacer lo máximo con lo mínimo. Sin presupuesto, sin equipo, y con un desorden heredado de sistemas no documentados, diseñé una arquitectura de plataforma que cumplía con la normativa nacional, lograba alta disponibilidad mediante compartición interinstitucional de recursos, y establecía límites claros de gobernanza que protegían los sistemas en producción de colegas bien intencionados pero sin habilidades técnicas.</p>
+      <p data-lang="es">La experiencia afinó dos habilidades en las que he dependido desde entonces: la capacidad de auditar ambientes TI fragmentados y diseñar arquitecturas coherentes a partir de recursos existentes, y la disciplina de delegar la seguridad a especialistas en lugar de asumir que puede manejarse internamente cuando la experticia no está. Ser la única persona técnica en una organización no técnica es un tipo particular de liderazgo — no puedes escalar, no puedes delegar, tienes que diseñar sistemas que sean resilientes a las personas que los van a usar.</p>
+    </section>
+  </div>
+  <footer class="footer">Hector Capriles · South Florida · 2026</footer>
+  <script>
+    function setLang(l) { document.body.classList.toggle('es', l === 'es'); document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent.trim().toLowerCase() === l)); try { localStorage.setItem('portfolio-lang', l); } catch(e) {} }
+    try { if (localStorage.getItem('portfolio-lang') === 'es') setLang('es'); } catch(e) {}
+  </script>
+</body>
+</html>

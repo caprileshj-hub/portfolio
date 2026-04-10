@@ -125,9 +125,9 @@
     <section>
       <h2 data-lang="en">Challenge</h2>
       <h2 data-lang="es">Desafío</h2>
-      <p data-lang="en">The School of Business Administration at Venezuela's largest university operated two computer labs with 30 workstations acquired in 1997 — nearly a decade old. The network ran on 10 Mbps hubs over non-standard cabling. The HVAC system had degraded due to calcified water-cooling pipes. A previous renovation attempt had stalled due to design flaws, including failure to account for a structural support column and absence of any structured cabling plan.</p>
+      <p data-lang="en">The School of Business Administration at Venezuela's largest university operated two computer labs with 30 workstations acquired in 1997 — nearly a decade old. The network ran on 10 Mbps hubs over non-standard cabling. The HVAC system had degraded due to calcified water-cooling pipes. A previous renovation attempt had stalled due to design flaws, including failure to account for a structural support column and absence of any structured cabling plan. There was also no system for managing lab operations — no tracking of student usage, equipment inventory, or session scheduling.</p>
       <p data-lang="en">The project had passed through an architect (sidelined by health issues) and a contractor before reaching a technical lead who could unify the infrastructure, networking, and facilities requirements into a single coherent specification.</p>
-      <p data-lang="es">La Escuela de Administración y Contaduría de la universidad más grande de Venezuela operaba dos laboratorios con 30 estaciones de trabajo adquiridas en 1997 — casi una década de antigüedad. La red funcionaba con concentradores de 10 Mbps sobre cableado sin normas. El sistema de aire acondicionado se había degradado por depósitos calcáreos en las tuberías. Un intento previo de remodelación se había estancado por fallas de diseño, incluyendo no considerar una columna estructural diagonal y la ausencia de un plan de cableado estructurado.</p>
+      <p data-lang="es">La Escuela de Administración y Contaduría de la universidad más grande de Venezuela operaba dos laboratorios con 30 estaciones de trabajo adquiridas en 1997 — casi una década de antigüedad. La red funcionaba con concentradores de 10 Mbps sobre cableado sin normas. El sistema de aire acondicionado se había degradado por depósitos calcáreos en las tuberías. Un intento previo de remodelación se había estancado por fallas de diseño, incluyendo no considerar una columna estructural diagonal y la ausencia de un plan de cableado estructurado. Tampoco existía un sistema para gestionar las operaciones del laboratorio — sin seguimiento de uso estudiantil, inventario de equipos ni programación de sesiones.</p>
       <p data-lang="es">El proyecto había pasado por un arquitecto (retirado por razones de salud) y un contratista antes de llegar a un líder técnico capaz de unificar los requerimientos de infraestructura, redes e instalaciones en una especificación coherente.</p>
     </section>
 
@@ -181,9 +181,16 @@
         <div class="decision-title">Tarimas escalonadas con canalización integrada</div>
         <p>Diseñé plataformas tipo auditorio de 4 niveles con doble propósito: mejorar la visibilidad del instructor y ocultar el cableado eléctrico y de red a nivel de piso — eliminando ductos expuestos sin depender exclusivamente de rutas por techo.</p>
       </div>
-    </section>
 
-    <!-- TECHNICAL SCOPE -->
+      <div class="decision" data-lang="en">
+        <div class="decision-title">Custom lab management information system</div>
+        <p>Built a multi-database FileMaker Pro system to manage all lab operations: student check-in/check-out with time tracking (6,700+ sessions), user registration integrated with UCV's central enrollment database via dBASE imports (10,224 users), course-to-lab mapping (14,454 records), equipment inventory tracking (89 assets), and print job management. Included automated scripts for daily reporting, active user searches, and print control. This system was developed before the physical modernization — I built the operational software first, then designed the infrastructure to run it.</p>
+      </div>
+      <div class="decision" data-lang="es">
+        <div class="decision-title">Sistema de información de gestión del laboratorio</div>
+        <p>Construí un sistema multi-base de datos en FileMaker Pro para gestionar todas las operaciones del laboratorio: registro de entrada/salida de estudiantes con seguimiento de tiempo (6.700+ sesiones), registro de usuarios integrado con la base de datos central de inscripciones de la UCV vía importaciones dBASE (10.224 usuarios), mapeo de materias a laboratorio (14.454 registros), seguimiento de inventario de equipos (89 activos) y gestión de trabajos de impresión. Incluía scripts automatizados para reportes diarios, búsquedas de usuarios activos y control de impresión. Este sistema fue desarrollado antes de la modernización física — construí el software operativo primero, luego diseñé la infraestructura para ejecutarlo.</p>
+      </div>
+    </section>
     <section>
       <h2 data-lang="en">Technical Scope</h2>
       <h2 data-lang="es">Alcance Técnico</h2>
@@ -200,6 +207,7 @@
         <span class="tag">Fan Coil HVAC</span>
         <span class="tag">UPS</span>
         <span class="tag">EMT Conduit</span>
+        <span class="tag">FileMaker Pro</span>
       </div>
     </section>
 

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>National Technical Standard NT CNTI 03:2012 — Hector Capriles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #0a0f14; --surface: #111920; --border: #1e2a35; --accent: #2dd4bf; --accent-dim: rgba(45,212,191,0.12); --text: #e2e8f0; --text-muted: #8899a8; --text-dim: #4a5e6f; --font-body: 'DM Sans', sans-serif; --font-mono: 'Space Mono', monospace; }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; } a:hover { opacity: .8; }
+    .lang-toggle { position: fixed; top: 1.25rem; right: 1.5rem; display: flex; font-family: var(--font-mono); font-size: 0.7rem; z-index: 100; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+    .lang-btn { background: var(--surface); color: var(--text-dim); border: none; padding: 0.4rem 0.75rem; cursor: pointer; transition: all .2s; }
+    .lang-btn.active { background: var(--accent-dim); color: var(--accent); } .lang-btn:hover { color: var(--accent); }
+    [data-lang="es"] { display: none !important; } body.es [data-lang="en"] { display: none !important; } body.es [data-lang="es"] { display: block !important; }
+    .back { max-width: 800px; margin: 0 auto; padding: 2rem 2rem 0; }
+    .back a { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); border-bottom: 1px solid var(--border); padding-bottom: 2px; } .back a:hover { color: var(--accent); border-color: var(--accent); }
+    .hero { max-width: 800px; margin: 0 auto; padding: 3rem 2rem 2.5rem; border-bottom: 1px solid var(--border); }
+    .hero-label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+    .hero h1 { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    .hero-org { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+    .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+    .meta-label { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 0.3rem; }
+    .meta-value { font-size: 0.92rem; color: var(--text-muted); }
+    .content { max-width: 800px; margin: 0 auto; padding: 2.5rem 2rem; }
+    .content section { margin-bottom: 2.5rem; }
+    .content h2 { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border); }
+    .content p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; }
+    .highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+    .highlight-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1.25rem 1.5rem; }
+    .highlight-num { font-family: var(--font-mono); font-size: 1.5rem; font-weight: 700; color: var(--accent); margin-bottom: 0.2rem; }
+    .highlight-desc { font-size: 0.8rem; color: var(--text-muted); }
+    .decision { background: var(--surface); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+    .decision-title { font-weight: 600; font-size: 0.92rem; color: var(--text); margin-bottom: 0.4rem; }
+    .decision p { margin-bottom: 0; font-size: 0.88rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .tag { font-family: var(--font-mono); font-size: 0.65rem; background: var(--accent-dim); color: var(--accent); padding: 0.2rem 0.6rem; border-radius: 3px; }
+    .footer { max-width: 800px; margin: 0 auto; padding: 2rem 2rem 3rem; border-top: 1px solid var(--border); font-size: 0.75rem; color: var(--text-dim); font-family: var(--font-mono); }
+    @media (max-width: 600px) { .hero { padding: 2rem 1.25rem; } .hero h1 { font-size: 1.4rem; } .content { padding: 2rem 1.25rem; } .highlights { grid-template-columns: 1fr; } .meta { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('es')">ES</button>
+  </div>
+  <div class="back">
+    <a href="../index.html" data-lang="en">← Portfolio</a>
+    <a href="../index.html" data-lang="es">← Portafolio</a>
+  </div>
+  <header class="hero">
+    <div class="hero-label" data-lang="en">Case Study</div>
+    <div class="hero-label" data-lang="es">Caso de Estudio</div>
+    <h1 data-lang="en">National Technical Standard for Distance Education Infrastructure</h1>
+    <h1 data-lang="es">Norma Técnica Nacional de Infraestructura para Educación a Distancia</h1>
+    <div class="hero-org" data-lang="en">CNTI — Centro Nacional de Tecnologías de Información, Venezuela</div>
+    <div class="hero-org" data-lang="es">CNTI — Centro Nacional de Tecnologías de Información, Venezuela</div>
+    <div class="meta" data-lang="en">
+      <div><div class="meta-label">Role</div><div class="meta-value">Co-author & Technical Expert, OPSU-ProFe</div></div>
+      <div><div class="meta-label">Year</div><div class="meta-value">2012</div></div>
+      <div><div class="meta-label">Type</div><div class="meta-value">IT Governance — Binding National Standard</div></div>
+      <div><div class="meta-label">Document</div><div class="meta-value">NT CNTI 03:2012 (34 pages)</div></div>
+    </div>
+    <div class="meta" data-lang="es">
+      <div><div class="meta-label">Rol</div><div class="meta-value">Coautor & Experto Técnico, OPSU-ProFe</div></div>
+      <div><div class="meta-label">Año</div><div class="meta-value">2012</div></div>
+      <div><div class="meta-label">Tipo</div><div class="meta-value">Gobernanza TI — Norma Nacional Vinculante</div></div>
+      <div><div class="meta-label">Documento</div><div class="meta-value">NT CNTI 03:2012 (34 páginas)</div></div>
+    </div>
+  </header>
+  <div class="content">
+    <section>
+      <h2 data-lang="en">At a Glance</h2>
+      <h2 data-lang="es">Resumen</h2>
+      <div class="highlights" data-lang="en">
+        <div class="highlight-card"><div class="highlight-num">17</div><div class="highlight-desc">Technical experts from universities, government & CNTI</div></div>
+        <div class="highlight-card"><div class="highlight-num">34</div><div class="highlight-desc">Page binding standard (NT CNTI 03:2012)</div></div>
+        <div class="highlight-card"><div class="highlight-num">All</div><div class="highlight-desc">Public & private universities required to comply</div></div>
+        <div class="highlight-card"><div class="highlight-num">6</div><div class="highlight-desc">Domains covered: infrastructure, connectivity, software, security, facilities, staffing</div></div>
+      </div>
+      <div class="highlights" data-lang="es">
+        <div class="highlight-card"><div class="highlight-num">17</div><div class="highlight-desc">Expertos técnicos de universidades, gobierno y CNTI</div></div>
+        <div class="highlight-card"><div class="highlight-num">34</div><div class="highlight-desc">Páginas de norma vinculante (NT CNTI 03:2012)</div></div>
+        <div class="highlight-card"><div class="highlight-num">Todas</div><div class="highlight-desc">Las universidades públicas y privadas obligadas a cumplir</div></div>
+        <div class="highlight-card"><div class="highlight-num">6</div><div class="highlight-desc">Dominios: infraestructura, conectividad, software, seguridad, planta física, personal</div></div>
+      </div>
+    </section>
+    <section>
+      <h2 data-lang="en">Challenge</h2>
+      <h2 data-lang="es">Desafío</h2>
+      <p data-lang="en">Venezuela's university system had no unified standard for the IT infrastructure required to support distance education programs. Each institution made independent decisions about platform availability, connectivity, security policies, and staffing — resulting in wildly inconsistent quality and no baseline for accreditation or oversight. The CNTI needed a binding normative document that could be applied across all public and private universities nationwide.</p>
+      <p data-lang="es">El sistema universitario venezolano no tenía un estándar unificado para la infraestructura TI necesaria para soportar programas de educación a distancia. Cada institución tomaba decisiones independientes sobre disponibilidad de plataformas, conectividad, políticas de seguridad y personal — resultando en calidad inconsistente y sin línea base para acreditación o supervisión. El CNTI necesitaba un documento normativo vinculante aplicable a todas las universidades públicas y privadas del país.</p>
+    </section>
+    <section>
+      <h2 data-lang="en">Approach</h2>
+      <h2 data-lang="es">Enfoque</h2>
+      <p data-lang="en">I participated as one of 17 technical experts on the standards panel, representing OPSU-ProFe (the national university admissions and planning office). The panel included delegates from UCV, UDO, UNA, CNTI, Infocentro, and several private universities. We worked through each infrastructure domain — from hardware availability tiers to information security frameworks — to produce a 34-page normative document classified as "binding" for all higher education institutions.</p>
+      <p data-lang="en">My contribution focused on the infrastructure and connectivity sections, drawing directly from my operational experience at REACCIUN managing the academic network that these universities actually connected to.</p>
+      <p data-lang="es">Participé como uno de 17 expertos técnicos en el panel de normalización, representando a la OPSU-ProFe (oficina nacional de admisiones y planificación universitaria). El panel incluía delegados de UCV, UDO, UNA, CNTI, Infocentro y varias universidades privadas. Trabajamos cada dominio de infraestructura — desde niveles de disponibilidad de hardware hasta marcos de seguridad de la información — para producir un documento normativo de 34 páginas clasificado como "vinculante" para todas las instituciones de educación universitaria.</p>
+      <p data-lang="es">Mi contribución se centró en las secciones de infraestructura y conectividad, basándome directamente en mi experiencia operativa en REACCIUN administrando la red académica a la que estas universidades se conectaban.</p>
+    </section>
+    <section>
+      <h2 data-lang="en">Key Contributions</h2>
+      <h2 data-lang="es">Contribuciones Clave</h2>
+      <div class="decision" data-lang="en">
+        <div class="decision-title">Availability SLA tiers scaled by enrollment</div>
+        <p>Co-designed a tiered availability matrix mapping student enrollment to required uptime: from 90% for institutions under 100 students up to 99.99% for those over 50,000 — with specific allowable downtime per year, month, and day. This gave universities a concrete, measurable target rather than a vague "high availability" mandate.</p>
+      </div>
+      <div class="decision" data-lang="es">
+        <div class="decision-title">Niveles de SLA de disponibilidad escalados por matrícula</div>
+        <p>Co-diseñé una matriz de disponibilidad escalonada mapeando matrícula estudiantil a uptime requerido: desde 90% para instituciones con menos de 100 estudiantes hasta 99,99% para aquellas con más de 50.000 — con tiempos de inactividad permitidos específicos por año, mes y día.</p>
+      </div>
+      <div class="decision" data-lang="en">
+        <div class="decision-title">REACCIUN as mandatory connectivity backbone</div>
+        <p>Established that universities must use the REACCIUN academic network for inter-institutional distance education traffic, with commercial ISP as fallback only where REACCIUN had no local presence. This positioned the national academic network as the default infrastructure for distance education — a direct link to my operational work.</p>
+      </div>
+      <div class="decision" data-lang="es">
+        <div class="decision-title">REACCIUN como backbone obligatorio de conectividad</div>
+        <p>Se estableció que las universidades deben usar la red académica REACCIUN para el tráfico de educación a distancia inter-institucional, con ISP comercial como respaldo solo donde REACCIUN no tuviera presencia local. Esto posicionó la red académica nacional como infraestructura predeterminada — un vínculo directo con mi trabajo operativo.</p>
+      </div>
+      <div class="decision" data-lang="en">
+        <div class="decision-title">Security governance framework aligned to ISO 27001</div>
+        <p>Specified that universities must maintain council-approved security policies covering access control, incident management, asset classification, contingency plans, and backup procedures — establishing ISO 27001 as the reference framework for higher education IT governance in Venezuela.</p>
+      </div>
+      <div class="decision" data-lang="es">
+        <div class="decision-title">Marco de gobernanza de seguridad alineado con ISO 27001</div>
+        <p>Se especificó que las universidades deben mantener políticas de seguridad aprobadas por el Consejo Universitario cubriendo control de acceso, gestión de incidentes, clasificación de activos, planes de contingencia y procedimientos de respaldo — estableciendo ISO 27001 como marco de referencia para gobernanza TI en educación superior.</p>
+      </div>
+    </section>
+    <section>
+      <h2 data-lang="en">Technical Scope</h2>
+      <h2 data-lang="es">Alcance Técnico</h2>
+      <p data-lang="en">The standard covered six domains: IT equipment infrastructure (availability tiers, logical service separation, mandatory IPv4/IPv6, Multicast, and QoS); connectivity and access (dedicated links, bandwidth allocation at 25–40%, REACCIUN as primary carrier); software platforms (open standards per Decree 3390, open-source LMS, FOSS server stacks); information management policies (ISO 27001-aligned security, contingency documentation, backup procedures); physical facilities (data center requirements, HVAC, fire suppression, access control, ANSI/TIA/EIA-607 cabling rooms); and technical staffing (three defined roles: infrastructure support, systems administration, and academic support, with competency profiles for each).</p>
+      <p data-lang="es">La norma cubría seis dominios: infraestructura de equipos informáticos (niveles de disponibilidad, separación lógica de servicios, IPv4/IPv6 obligatorio, Multicast y QoS); conectividad y acceso (enlaces dedicados, asignación de ancho de banda al 25–40%, REACCIUN como portador primario); plataformas de software (estándares abiertos según Decreto 3390, LMS de código abierto, stacks FOSS); políticas de manejo de información (seguridad alineada con ISO 27001, documentación de contingencias, procedimientos de respaldo); planta física (requisitos de centro de datos, HVAC, extinción de incendios, control de acceso, cuartos de cableado ANSI/TIA/EIA-607); y gestión técnica del personal (tres roles definidos: soporte de infraestructura, administración de sistemas y soporte académico, con perfiles de competencias).</p>
+      <div class="tags">
+        <span class="tag">IT Governance</span>
+        <span class="tag">ISO 27001</span>
+        <span class="tag">SLA Design</span>
+        <span class="tag">QoS</span>
+        <span class="tag">IPv6</span>
+        <span class="tag">Standards Development</span>
+        <span class="tag">Distance Education</span>
+        <span class="tag">Open Source</span>
+        <span class="tag">ANSI/TIA/EIA</span>
+      </div>
+    </section>
+    <section>
+      <h2 data-lang="en">Outcome & Reflection</h2>
+      <h2 data-lang="es">Resultado y Reflexión</h2>
+      <p data-lang="en">This was my first experience in formal standards development — sitting at a table where technical decisions become binding policy for an entire national sector. The work required translating operational infrastructure knowledge into normative language that could be understood by university administrators, enforced by regulators, and implemented by IT teams with varying levels of capability.</p>
+      <p data-lang="en">The experience cemented a principle I've carried forward: governance frameworks only work when they're grounded in operational reality. The availability tiers, connectivity requirements, and security policies in this standard were directly informed by what I'd seen work (and fail) across hundreds of institutions connected to REACCIUN.</p>
+      <p data-lang="es">Esta fue mi primera experiencia en desarrollo formal de estándares — sentado en una mesa donde las decisiones técnicas se convierten en política vinculante para todo un sector nacional. El trabajo requirió traducir conocimiento operativo de infraestructura a lenguaje normativo comprensible por administradores universitarios, ejecutable por reguladores e implementable por equipos TI con capacidades variables.</p>
+      <p data-lang="es">La experiencia consolidó un principio que he llevado adelante: los marcos de gobernanza solo funcionan cuando están basados en la realidad operativa. Los niveles de disponibilidad, requisitos de conectividad y políticas de seguridad en esta norma estuvieron directamente informados por lo que había visto funcionar (y fallar) en cientos de instituciones conectadas a REACCIUN.</p>
+    </section>
+  </div>
+  <footer class="footer">Hector Capriles · South Florida · 2026</footer>
+  <script>
+    function setLang(l) { document.body.classList.toggle('es', l === 'es'); document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent.trim().toLowerCase() === l)); try { localStorage.setItem('portfolio-lang', l); } catch(e) {} }
+    try { if (localStorage.getItem('portfolio-lang') === 'es') setLang('es'); } catch(e) {}
+  </script>
+</body>
+</html>
