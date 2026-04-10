@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fundayacucho Infrastructure Overhaul — Hector Capriles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg: #0a0f14; --surface: #111920; --border: #1e2a35; --accent: #2dd4bf; --accent-dim: rgba(45,212,191,0.12); --text: #e2e8f0; --text-muted: #8899a8; --text-dim: #4a5e6f; --font-body: 'DM Sans', sans-serif; --font-mono: 'Space Mono', monospace; }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; } a:hover { opacity: .8; }
+    .lang-toggle { position: fixed; top: 1.25rem; right: 1.5rem; display: flex; font-family: var(--font-mono); font-size: 0.7rem; z-index: 100; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+    .lang-btn { background: var(--surface); color: var(--text-dim); border: none; padding: 0.4rem 0.75rem; cursor: pointer; transition: all .2s; }
+    .lang-btn.active { background: var(--accent-dim); color: var(--accent); } .lang-btn:hover { color: var(--accent); }
+    [data-lang="es"] { display: none !important; } body.es [data-lang="en"] { display: none !important; } body.es [data-lang="es"] { display: block !important; }
+    .back { max-width: 800px; margin: 0 auto; padding: 2rem 2rem 0; }
+    .back a { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); border-bottom: 1px solid var(--border); padding-bottom: 2px; } .back a:hover { color: var(--accent); border-color: var(--accent); }
+    .hero { max-width: 800px; margin: 0 auto; padding: 3rem 2rem 2.5rem; border-bottom: 1px solid var(--border); }
+    .hero-label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+    .hero h1 { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    .hero-org { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+    .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+    .meta-label { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 0.3rem; }
+    .meta-value { font-size: 0.92rem; color: var(--text-muted); }
+    .content { max-width: 800px; margin: 0 auto; padding: 2.5rem 2rem; }
+    .content section { margin-bottom: 2.5rem; }
+    .content h2 { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border); }
+    .content p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; }
+    .highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+    .highlight-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1.25rem 1.5rem; }
+    .highlight-num { font-family: var(--font-mono); font-size: 1.5rem; font-weight: 700; color: var(--accent); margin-bottom: 0.2rem; }
+    .highlight-desc { font-size: 0.8rem; color: var(--text-muted); }
+    .decision { background: var(--surface); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+    .decision-title { font-weight: 600; font-size: 0.92rem; color: var(--text); margin-bottom: 0.4rem; }
+    .decision p { margin-bottom: 0; font-size: 0.88rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .tag { font-family: var(--font-mono); font-size: 0.65rem; background: var(--accent-dim); color: var(--accent); padding: 0.2rem 0.6rem; border-radius: 3px; }
+    .footer { max-width: 800px; margin: 0 auto; padding: 2rem 2rem 3rem; border-top: 1px solid var(--border); font-size: 0.75rem; color: var(--text-dim); font-family: var(--font-mono); }
+    @media (max-width: 600px) { .hero { padding: 2rem 1.25rem; } .hero h1 { font-size: 1.4rem; } .content { padding: 2rem 1.25rem; } .highlights { grid-template-columns: 1fr; } .meta { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('es')">ES</button>
+  </div>
+  <div class="back">
+    <a href="../index.html" data-lang="en">← Portfolio</a>
+    <a href="../index.html" data-lang="es">← Portafolio</a>
+  </div>
+  <header class="hero">
+    <div class="hero-label" data-lang="en">Case Study</div>
+    <div class="hero-label" data-lang="es">Caso de Estudio</div>
+    <h1 data-lang="en">IT Infrastructure Audit, Hardening & Data Center Buildout</h1>
+    <h1 data-lang="es">Auditoría, Aseguramiento y Construcción de Centro de Datos</h1>
+    <div class="hero-org" data-lang="en">Fundayacucho — Fundación Gran Mariscal de Ayacucho, Venezuela</div>
+    <div class="hero-org" data-lang="es">Fundayacucho — Fundación Gran Mariscal de Ayacucho, Venezuela</div>
+    <div class="meta" data-lang="en">
+      <div><div class="meta-label">Role</div><div class="meta-value">IT Advisory — Audit, Architecture & Vendor Management</div></div>
+      <div><div class="meta-label">Year</div><div class="meta-value">2014</div></div>
+      <div><div class="meta-label">Type</div><div class="meta-value">Infrastructure Overhaul & Security Hardening</div></div>
+      <div><div class="meta-label">Budget</div><div class="meta-value">~$76K USD (Bs. 480K at 6.30 BsF/USD)</div></div>
+    </div>
+    <div class="meta" data-lang="es">
+      <div><div class="meta-label">Rol</div><div class="meta-value">Asesoría TI — Auditoría, Arquitectura y Gestión de Proveedor</div></div>
+      <div><div class="meta-label">Año</div><div class="meta-value">2014</div></div>
+      <div><div class="meta-label">Tipo</div><div class="meta-value">Reestructuración de Infraestructura y Aseguramiento</div></div>
+      <div><div class="meta-label">Presupuesto</div><div class="meta-value">~$76K USD (Bs. 480K a 6,30 BsF/USD)</div></div>
+    </div>
+  </header>
+  <div class="content">
+    <section>
+      <h2 data-lang="en">At a Glance</h2>
+      <h2 data-lang="es">Resumen</h2>
+      <div class="highlights" data-lang="en">
+        <div class="highlight-card"><div class="highlight-num">30K+</div><div class="highlight-desc">Active scholarship recipients dependent on the platform</div></div>
+        <div class="highlight-card"><div class="highlight-num">5</div><div class="highlight-desc">Critical systems (SIGESP, SIGLAS, SIGA, email, telephony)</div></div>
+        <div class="highlight-card"><div class="highlight-num">0</div><div class="highlight-desc">Network topology documentation at project start</div></div>
+        <div class="highlight-card"><div class="highlight-num">7</div><div class="highlight-desc">Weeks from audit to fully redundant data center</div></div>
+      </div>
+      <div class="highlights" data-lang="es">
+        <div class="highlight-card"><div class="highlight-num">30K+</div><div class="highlight-desc">Becarios activos dependientes de la plataforma</div></div>
+        <div class="highlight-card"><div class="highlight-num">5</div><div class="highlight-desc">Sistemas críticos (SIGESP, SIGLAS, SIGA, correo, telefonía)</div></div>
+        <div class="highlight-card"><div class="highlight-num">0</div><div class="highlight-desc">Documentación de topología de red al inicio del proyecto</div></div>
+        <div class="highlight-card"><div class="highlight-num">7</div><div class="highlight-desc">Semanas de auditoría a centro de datos completamente redundante</div></div>
+      </div>
+    </section>
+    <section>
+      <h2 data-lang="en">Challenge</h2>
+      <h2 data-lang="es">Desafío</h2>
+      <p data-lang="en">Fundayacucho — Venezuela's national scholarship foundation, serving 30,000+ active university students and with a 38-year legacy of funding over 250,000 scholars — was running its entire operation on a failing IT infrastructure. There was no documented network topology, no logical service architecture, no redundancy on any system. Recent prolonged outages and external attacks had exposed critical vulnerabilities. The IT staff lacked training on the technologies in production, and several systems were running outdated versions. The organization was simultaneously paying for external hosting while maintaining (poorly) its own internal infrastructure — effectively doubling costs while getting neither availability nor security.</p>
+      <p data-lang="en">Five critical systems depended on this platform: SIGESP (government ERP for finance and administration), SIGLAS (HR management), SIGA (scholarship tracking for 30K+ beneficiaries), corporate email, and IP telephony. Any prolonged downtime directly impacted scholarship disbursements, payroll, and communication with regional offices nationwide.</p>
+      <p data-lang="es">Fundayacucho — la fundación nacional de becas de Venezuela, sirviendo a más de 30.000 estudiantes universitarios activos y con un legado de 38 años habiendo financiado a más de 250.000 becarios — operaba toda su gestión sobre una infraestructura TI en estado de falla. No existía topología de red documentada, ni arquitectura lógica de servicios, ni redundancia en ningún sistema. Caídas prolongadas recientes y ataques externos habían expuesto vulnerabilidades críticas. El personal de TI carecía de entrenamiento en las tecnologías en producción, y varios sistemas corrían versiones desactualizadas. La organización pagaba simultáneamente por hosting externo mientras mantenía (pobremente) su propia infraestructura interna — duplicando costos sin obtener disponibilidad ni seguridad.</p>
+      <p data-lang="es">Cinco sistemas críticos dependían de esta plataforma: SIGESP (ERP gubernamental para finanzas y administración), SIGLAS (gestión de RRHH), SIGA (seguimiento de becarios para 30K+ beneficiarios), correo corporativo y telefonía IP. Cualquier caída prolongada impactaba directamente los desembolsos de becas, la nómina y la comunicación con oficinas regionales a nivel nacional.</p>
+    </section>
+    <section>
+      <h2 data-lang="en">Approach</h2>
+      <h2 data-lang="es">Enfoque</h2>
+      <p data-lang="en">I was brought in as IT advisor to assess the damage, design the remediation architecture, write the legal justification for emergency procurement (under Article 76 of the Public Procurement Law), manage the selected vendor, and oversee implementation through to handoff. The engagement had three phases: a 2-week diagnostic audit, 4 weeks of implementation, and 1 week of knowledge transfer to the in-house team.</p>
+      <p data-lang="en">I also produced infrastructure assessment reports covering network architecture, telephony systems, and regional office connectivity, giving leadership a complete picture of the organization's IT posture for the first time.</p>
+      <p data-lang="es">Me incorporaron como asesor TI para evaluar el daño, diseñar la arquitectura de remediación, redactar la justificación legal para contratación de emergencia (bajo el Artículo 76 de la Ley de Contrataciones Públicas), gestionar al proveedor seleccionado y supervisar la implementación hasta la entrega. El compromiso tuvo tres fases: auditoría diagnóstica de 2 semanas, 4 semanas de implementación, y 1 semana de transferencia de conocimiento al equipo interno.</p>
+      <p data-lang="es">También produje informes de evaluación de infraestructura cubriendo arquitectura de red, sistemas de telefonía y conectividad de oficinas regionales, dándole a la directiva por primera vez una imagen completa de la postura TI de la organización.</p>
+    </section>
+    <section>
+      <h2 data-lang="en">Key Decisions</h2>
+      <h2 data-lang="es">Decisiones Clave</h2>
+      <div class="decision" data-lang="en">
+        <div class="decision-title">Full high-availability architecture with open-source stack</div>
+        <p>Designed a redundant architecture with HA firewall pairs (CARP failover), dual proxy servers, dual DHCP, dual DNS, a DMZ for public-facing services (web, email), and a dedicated server farm VLAN — all built on open-source solutions. This eliminated the single points of failure that had caused the repeated outages and brought all externally hosted services in-house, cutting recurring costs.</p>
+      </div>
+      <div class="decision" data-lang="es">
+        <div class="decision-title">Arquitectura de alta disponibilidad completa con stack open-source</div>
+        <p>Diseñé una arquitectura redundante con pares de firewall en HA (failover CARP), servidores proxy duales, DHCP dual, DNS dual, una DMZ para servicios públicos (web, correo) y una VLAN dedicada para granja de servidores — todo construido sobre soluciones open-source. Esto eliminó los puntos únicos de falla que habían causado las caídas repetidas y trajo todos los servicios hospedados externamente a la infraestructura local, reduciendo costos recurrentes.</p>
+      </div>
+      <div class="decision" data-lang="en">
+        <div class="decision-title">Emergency procurement justification under Article 76</div>
+        <p>Authored the legal memorandum justifying direct procurement under the Public Procurement Law's emergency exception, arguing that continued service degradation posed an imminent risk to institutional operations — including scholarship disbursements to 30,000+ students. This enabled rapid vendor selection and a 7-week execution timeline during the lower-demand vacation period.</p>
+      </div>
+      <div class="decision" data-lang="es">
+        <div class="decision-title">Justificación de contratación de emergencia bajo Artículo 76</div>
+        <p>Redacté el acto motivado justificando la contratación directa bajo la excepción de emergencia de la Ley de Contrataciones Públicas, argumentando que la degradación continua del servicio representaba un riesgo inminente para las operaciones institucionales — incluyendo los desembolsos de becas a más de 30.000 estudiantes. Esto habilitó la selección rápida de proveedor y un cronograma de ejecución de 7 semanas durante el período vacacional de menor demanda.</p>
+      </div>
+      <div class="decision" data-lang="en">
+        <div class="decision-title">Server virtualization and hardening as foundation</div>
+        <p>Implemented virtualization across the server infrastructure and applied systematic hardening to all existing servers and core/edge network equipment. This wasn't just a security project — it was a governance reset. Every system got documented, every service got a logical address, every access control got reviewed. The organization went from zero documentation to a complete logical infrastructure diagram for the first time in its history.</p>
+      </div>
+      <div class="decision" data-lang="es">
+        <div class="decision-title">Virtualización de servidores y hardening como fundamento</div>
+        <p>Implementé virtualización en toda la infraestructura de servidores y apliqué hardening sistemático a todos los servidores existentes y equipos de red de núcleo/borde. No fue solo un proyecto de seguridad — fue un reinicio de gobernanza. Cada sistema quedó documentado, cada servicio recibió una dirección lógica, cada control de acceso fue revisado. La organización pasó de cero documentación a un diagrama de infraestructura lógica completo por primera vez en su historia.</p>
+      </div>
+    </section>
+    <section>
+      <h2 data-lang="en">Technical Scope</h2>
+      <h2 data-lang="es">Alcance Técnico</h2>
+      <p data-lang="en">Audit: full service inventory, server log and event review, user audit, policy and standards review, physical and logical telecom architecture review, hardware performance assessment, vulnerability testing. Implementation: HA firewall pair with CARP failover and DMZ, HA proxy pair with ACL-based access groups, HA DHCP with pool management, HA DNS, server virtualization platform, systematic hardening of all servers and core/edge network equipment, telecom infrastructure remediation. Systems protected: SIGESP (government ERP), SIGLAS (HR), SIGA (scholarship management for 30K+ beneficiaries), corporate email, IP telephony, intranet, public website. Deliverables: diagnostic report with remediation recommendations, logical infrastructure diagram, 5 technical implementation reports, knowledge transfer program.</p>
+      <p data-lang="es">Auditoría: inventario completo de servicios, revisión de bitácoras y eventos de servidores, auditoría de usuarios, revisión de políticas y estándares, revisión de arquitectura de telecomunicaciones física y lógica, evaluación de rendimiento de hardware, pruebas de vulnerabilidades. Implementación: par de firewalls HA con failover CARP y DMZ, par de proxies HA con grupos de acceso basados en ACL, DHCP HA con gestión de pools, DNS HA, plataforma de virtualización de servidores, hardening sistemático de todos los servidores y equipos de red núcleo/borde, remediación de infraestructura de telecomunicaciones. Sistemas protegidos: SIGESP (ERP gubernamental), SIGLAS (RRHH), SIGA (gestión de becarios para 30K+ beneficiarios), correo corporativo, telefonía IP, intranet, sitio web público. Entregables: informe diagnóstico con recomendaciones, diagrama de infraestructura lógica, 5 informes técnicos de implementación, programa de transferencia de conocimiento.</p>
+      <div class="tags">
+        <span class="tag">Security Audit</span>
+        <span class="tag">HA Firewall</span>
+        <span class="tag">CARP Failover</span>
+        <span class="tag">DMZ</span>
+        <span class="tag">Virtualization</span>
+        <span class="tag">Hardening</span>
+        <span class="tag">SIGESP ERP</span>
+        <span class="tag">Vendor Management</span>
+        <span class="tag">Procurement</span>
+        <span class="tag">FOSS</span>
+        <span class="tag">VoIP</span>
+      </div>
+    </section>
+    <section>
+      <h2 data-lang="en">Outcome & Reflection</h2>
+      <h2 data-lang="es">Resultado y Reflexión</h2>
+      <p data-lang="en">I left Fundayacucho with something they had never had: a documented, redundant, hardened data center running all critical services in-house on open-source infrastructure with high availability. External hosting contracts became unnecessary. The IT team had been trained on the systems they were now responsible for. And leadership had, for the first time, a complete picture of their technology posture.</p>
+      <p data-lang="en">This engagement was also my first hands-on encounter with SIGESP — the government ERP system that would become central to my work at the Vargas Mayoralty. Understanding how SIGESP interacted with the underlying infrastructure at Fundayacucho gave me the operational context that made the later ERP implementation at Vargas possible. The pattern repeated: walk into a broken environment, audit everything, design a governed architecture, execute under time pressure, and leave behind documentation and trained people.</p>
+      <p data-lang="es">Dejé a Fundayacucho con algo que nunca habían tenido: un centro de datos documentado, redundante y asegurado corriendo todos los servicios críticos localmente sobre infraestructura open-source con alta disponibilidad. Los contratos de hosting externo se volvieron innecesarios. El equipo de TI había sido entrenado en los sistemas que ahora eran su responsabilidad. Y la directiva tenía, por primera vez, una imagen completa de su postura tecnológica.</p>
+      <p data-lang="es">Este compromiso fue también mi primer contacto práctico con SIGESP — el sistema ERP gubernamental que se convertiría en pieza central de mi trabajo en la Alcaldía de Vargas. Entender cómo SIGESP interactuaba con la infraestructura subyacente en Fundayacucho me dio el contexto operativo que hizo posible la posterior implementación de ERP en Vargas. El patrón se repitió: entrar a un ambiente roto, auditar todo, diseñar una arquitectura gobernada, ejecutar bajo presión de tiempo, y dejar atrás documentación y personas entrenadas.</p>
+    </section>
+  </div>
+  <footer class="footer">Hector Capriles · South Florida · 2026</footer>
+  <script>
+    function setLang(l) { document.body.classList.toggle('es', l === 'es'); document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent.trim().toLowerCase() === l)); try { localStorage.setItem('portfolio-lang', l); } catch(e) {} }
+    try { if (localStorage.getItem('portfolio-lang') === 'es') setLang('es'); } catch(e) {}
+  </script>
+</body>
+</html>
