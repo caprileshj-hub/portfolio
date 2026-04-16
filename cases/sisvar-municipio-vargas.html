@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SISVAR — Medical Insurance System · Hector Capriles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0f14; --surface: #111920; --border: #1e2a35;
+      --accent: #2dd4bf; --accent-dim: rgba(45,212,191,0.12);
+      --text: #e2e8f0; --text-muted: #8899a8; --text-dim: #4a5e6f;
+      --font-body: 'DM Sans', sans-serif; --font-mono: 'Space Mono', monospace;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { opacity: .8; }
+
+    .lang-toggle { position: fixed; top: 1.25rem; right: 1.5rem; display: flex; font-family: var(--font-mono); font-size: 0.7rem; z-index: 100; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+    .lang-btn { background: var(--surface); color: var(--text-dim); border: none; padding: 0.4rem 0.75rem; cursor: pointer; transition: all .2s; }
+    .lang-btn.active { background: var(--accent-dim); color: var(--accent); }
+    .lang-btn:hover { color: var(--accent); }
+
+    [data-lang="es"] { display: none !important; }
+    body.es [data-lang="en"] { display: none !important; }
+    body.es [data-lang="es"] { display: block !important; }
+
+    .back { max-width: 800px; margin: 0 auto; padding: 2rem 2rem 0; }
+    .back a { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); border-bottom: 1px solid var(--border); padding-bottom: 2px; }
+    .back a:hover { color: var(--accent); border-color: var(--accent); }
+
+    .hero { max-width: 800px; margin: 0 auto; padding: 3rem 2rem 2.5rem; border-bottom: 1px solid var(--border); }
+    .hero-label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+    .hero h1 { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    .hero-org { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+
+    .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+    .meta-label { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 0.3rem; }
+    .meta-value { font-size: 0.92rem; color: var(--text-muted); }
+
+    .content { max-width: 800px; margin: 0 auto; padding: 2.5rem 2rem; }
+    .content section { margin-bottom: 2.5rem; }
+    .content h2 { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border); }
+    .content p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; }
+
+    .highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+    .highlight-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1.25rem 1.5rem; }
+    .highlight-num { font-family: var(--font-mono); font-size: 1.5rem; font-weight: 700; color: var(--accent); margin-bottom: 0.2rem; }
+    .highlight-desc { font-size: 0.8rem; color: var(--text-muted); }
+
+    .decision { background: var(--surface); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+    .decision-title { font-weight: 600; font-size: 0.92rem; color: var(--text); margin-bottom: 0.4rem; }
+    .decision p { margin-bottom: 0; font-size: 0.88rem; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .tag { font-family: var(--font-mono); font-size: 0.65rem; background: var(--accent-dim); color: var(--accent); padding: 0.2rem 0.6rem; border-radius: 3px; }
+
+    .footer { max-width: 800px; margin: 0 auto; padding: 2rem 2rem 3rem; border-top: 1px solid var(--border); font-size: 0.75rem; color: var(--text-dim); font-family: var(--font-mono); }
+
+    @media (max-width: 600px) {
+      .hero { padding: 2rem 1.25rem; } .hero h1 { font-size: 1.4rem; }
+      .content { padding: 2rem 1.25rem; } .highlights { grid-template-columns: 1fr; }
+      .meta { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lang-toggle">
+    <button class="lang-btn active" onclick="setLang('en')">EN</button>
+    <button class="lang-btn" onclick="setLang('es')">ES</button>
+  </div>
+
+  <div class="back">
+    <a href="../index.html" data-lang="en">← Portfolio</a>
+    <a href="../index.html" data-lang="es">← Portafolio</a>
+  </div>
+
+  <header class="hero">
+    <div class="hero-label" data-lang="en">Case Study</div>
+    <div class="hero-label" data-lang="es">Caso de Estudio</div>
+
+    <h1 data-lang="en">SISVAR — Municipal Employee Health Insurance System</h1>
+    <h1 data-lang="es">SISVAR — Sistema de Seguro de Salud para Empleados Municipales</h1>
+
+    <div class="hero-org" data-lang="en">Alcaldía del Municipio Vargas — La Guaira, Venezuela</div>
+    <div class="hero-org" data-lang="es">Alcaldía del Municipio Vargas — La Guaira, Venezuela</div>
+
+    <div class="meta" data-lang="en">
+      <div><div class="meta-label">Role</div><div class="meta-value">Sole Developer</div></div>
+      <div><div class="meta-label">Year</div><div class="meta-value">2017</div></div>
+      <div><div class="meta-label">Type</div><div class="meta-value">Custom Web Application</div></div>
+      <div><div class="meta-label">Stack</div><div class="meta-value">PHP · MySQL · ADOdb · FPDF</div></div>
+    </div>
+    <div class="meta" data-lang="es">
+      <div><div class="meta-label">Rol</div><div class="meta-value">Desarrollador Único</div></div>
+      <div><div class="meta-label">Año</div><div class="meta-value">2017</div></div>
+      <div><div class="meta-label">Tipo</div><div class="meta-value">Aplicación Web a Medida</div></div>
+      <div><div class="meta-label">Stack</div><div class="meta-value">PHP · MySQL · ADOdb · FPDF</div></div>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- AT A GLANCE -->
+    <section>
+      <h2 data-lang="en">At a Glance</h2>
+      <h2 data-lang="es">Resumen</h2>
+      <div class="highlights" data-lang="en">
+        <div class="highlight-card"><div class="highlight-num">10,411</div><div class="highlight-desc">Municipal employees registered</div></div>
+        <div class="highlight-card"><div class="highlight-num">17,196</div><div class="highlight-desc">Beneficiaries (employees' families)</div></div>
+        <div class="highlight-card"><div class="highlight-num">110,874</div><div class="highlight-desc">Medical cost transactions recorded</div></div>
+        <div class="highlight-card"><div class="highlight-num">16</div><div class="highlight-desc">Functional modules covering the full insurance lifecycle</div></div>
+      </div>
+      <div class="highlights" data-lang="es">
+        <div class="highlight-card"><div class="highlight-num">10.411</div><div class="highlight-desc">Empleados municipales registrados</div></div>
+        <div class="highlight-card"><div class="highlight-num">17.196</div><div class="highlight-desc">Beneficiarios (familiares de empleados)</div></div>
+        <div class="highlight-card"><div class="highlight-num">110.874</div><div class="highlight-desc">Transacciones de costos médicos registradas</div></div>
+        <div class="highlight-card"><div class="highlight-num">16</div><div class="highlight-desc">Módulos funcionales cubriendo el ciclo completo del seguro</div></div>
+      </div>
+    </section>
+
+    <!-- CHALLENGE -->
+    <section>
+      <h2 data-lang="en">Challenge</h2>
+      <h2 data-lang="es">Desafío</h2>
+      <p data-lang="en">The Alcaldía del Municipio Vargas needed to manage a comprehensive health insurance program for over 10,000 municipal employees and their families — a population of nearly 28,000 insured individuals. The program covered everything from routine planned consultations to emergency care, specialist referrals, medication dispensing, laboratory exams, and reimbursements. With no existing system in place, all of this was being handled manually or through disconnected spreadsheets, making cost tracking, billing, and oversight virtually impossible at scale.</p>
+      <p data-lang="en">The technical challenge was to design and build, from scratch, a system that could handle the full insurance workflow end-to-end: registration, consultation routing, CIE-10 diagnosis coding, medication control, exam tracking, billing to providers, reimbursement management, and PDF report generation — all within a web-based intranet accessible to multiple concurrent operators.</p>
+      <p data-lang="es">La Alcaldía del Municipio Vargas necesitaba gestionar un programa de seguro de salud para más de 10.000 empleados municipales y sus familias, una población asegurada de casi 28.000 personas. El programa cubría desde consultas planificadas de rutina hasta emergencias, referidos a especialistas, despacho de medicamentos, exámenes de laboratorio y reembolsos. Sin un sistema existente, todo se manejaba manualmente o a través de hojas de cálculo desconectadas, haciendo el seguimiento de costos, facturación y supervisión prácticamente imposibles a esa escala.</p>
+      <p data-lang="es">El reto técnico era diseñar y construir, desde cero, un sistema que manejara el flujo completo del seguro de extremo a extremo: registro, enrutamiento de consultas, codificación diagnóstica CIE-10, control de medicamentos, seguimiento de exámenes, facturación a proveedores, gestión de reembolsos y generación de reportes PDF — todo dentro de una intranet web accesible a múltiples operadores simultáneos.</p>
+    </section>
+
+    <!-- APPROACH -->
+    <section>
+      <h2 data-lang="en">Approach</h2>
+      <h2 data-lang="es">Enfoque</h2>
+      <p data-lang="en">I designed and built the system as a single-page intranet application where all module content loaded dynamically into a central panel via AJAX — an architecture that was still uncommon in 2017 outside of teams using modern JavaScript frameworks. The application was structured around a PHP class layer (one class per entity and one per query set), a MySQL schema with enforced foreign keys, and a role-based access control system driving the navigation menu dynamically from the database.</p>
+      <p data-lang="en">The data model was designed to reflect the real insurance workflow: a funcionario (employee) has beneficiarios (family members); any of them can generate a medical case (consulta, examen, dosificada, emergencia, rembolso); each case links to a cost record, a provider establishment, a specialist, and a CIE-10 diagnosis code. Every module — from urgent care to chronic disease management — fed into the same billing and payment pipeline, allowing the municipality to reconcile expenditures by type, period, provider, or patient.</p>
+      <p data-lang="es">Diseñé y construí el sistema como una aplicación de intranet de página única donde todo el contenido de los módulos se cargaba dinámicamente en un panel central vía AJAX — una arquitectura poco común en 2017 fuera de equipos que usaban frameworks JavaScript modernos. La aplicación se estructuró alrededor de una capa de clases PHP (una clase por entidad y una por conjunto de consultas), un esquema MySQL con claves foráneas aplicadas y un sistema de control de acceso basado en roles que manejaba el menú de navegación dinámicamente desde la base de datos.</p>
+      <p data-lang="es">El modelo de datos fue diseñado para reflejar el flujo real del seguro: un funcionario tiene beneficiarios (familiares); cualquiera de ellos puede generar un caso médico (consulta, examen, dosificada, emergencia, reembolso); cada caso enlaza con un registro de costo, un establecimiento proveedor, un especialista y un código diagnóstico CIE-10. Cada módulo — desde urgencias hasta manejo de enfermedades crónicas — alimentaba el mismo canal de facturación y pagos, permitiendo a la alcaldía conciliar gastos por tipo, período, proveedor o paciente.</p>
+    </section>
+
+    <!-- KEY DECISIONS -->
+    <section>
+      <h2 data-lang="en">Key Decisions</h2>
+      <h2 data-lang="es">Decisiones Clave</h2>
+
+      <div class="decision" data-lang="en">
+        <div class="decision-title">AJAX single-panel architecture</div>
+        <p>Rather than a traditional multi-page PHP application, the entire system was built as a shell page with a dynamic content area. Menu clicks loaded module content via raw XMLHttpRequest without page reloads. This was a deliberate choice to reduce perceived latency for operators handling dozens of cases per day, and to enforce a consistent UI frame regardless of which module was active.</p>
+      </div>
+      <div class="decision" data-lang="es">
+        <div class="decision-title">Arquitectura de panel único con AJAX</div>
+        <p>En lugar de una aplicación PHP tradicional de múltiples páginas, el sistema completo se construyó como una página shell con un área de contenido dinámico. Los clics del menú cargaban el contenido de los módulos vía XMLHttpRequest puro sin recargas de página. Esta fue una decisión deliberada para reducir la latencia percibida por los operadores que manejaban decenas de casos por día, y para mantener un marco de UI consistente sin importar qué módulo estuviera activo.</p>
+      </div>
+
+      <div class="decision" data-lang="en">
+        <div class="decision-title">CIE-10 integration for diagnosis coding</div>
+        <p>The system incorporated the full International Classification of Diseases (ICD-10 / CIE-10) hierarchy — chapters, categories, groups, and subcategories — as a searchable lookup module. This allowed medical cases to be coded to the international standard rather than free-text diagnoses, enabling statistical reporting and provider accountability that would have been impossible with unstructured data.</p>
+      </div>
+      <div class="decision" data-lang="es">
+        <div class="decision-title">Integración de CIE-10 para codificación diagnóstica</div>
+        <p>El sistema incorporó la jerarquía completa de la Clasificación Internacional de Enfermedades (CIE-10) — capítulos, categorías, grupos y subcategorías — como un módulo de búsqueda navegable. Esto permitía codificar los casos médicos al estándar internacional en lugar de diagnósticos en texto libre, habilitando reportes estadísticos y rendición de cuentas de proveedores que hubieran sido imposibles con datos no estructurados.</p>
+      </div>
+
+      <div class="decision" data-lang="en">
+        <div class="decision-title">Unified cost ledger across all care types</div>
+        <p>Every medical event — planned consultation, emergency, medication, exam, or reimbursement — wrote to a central cost registry table (registro_costos, 110K+ records). This design decision was driven by the need for financial oversight: the municipality needed to know total expenditure by provider, by benefit type, and by time period without running separate reports per module. A single cost table made cross-module reporting trivial and created a complete audit trail.</p>
+      </div>
+      <div class="decision" data-lang="es">
+        <div class="decision-title">Libro de costos unificado para todos los tipos de atención</div>
+        <p>Cada evento médico — consulta planificada, emergencia, medicamento, examen o reembolso — escribía en una tabla central de registro de costos (registro_costos, más de 110K registros). Esta decisión de diseño fue motivada por la necesidad de control financiero: la alcaldía necesitaba conocer el gasto total por proveedor, por tipo de beneficio y por período sin ejecutar reportes separados por módulo. Una sola tabla de costos hacía trivial el reporte inter-módulo y creaba una pista de auditoría completa.</p>
+      </div>
+
+      <div class="decision" data-lang="en">
+        <div class="decision-title">Database-driven role and menu system</div>
+        <p>User permissions and the navigation menu were stored in the database, not hardcoded. Each menu item referenced a permission flag; the PHP session carried the user's role, and only permitted items were rendered. Adding a new module required a database record, not a code change. This let administrators configure access by department or function without developer involvement.</p>
+      </div>
+      <div class="decision" data-lang="es">
+        <div class="decision-title">Sistema de roles y menú manejado desde base de datos</div>
+        <p>Los permisos de usuario y el menú de navegación se almacenaban en la base de datos, no en código. Cada ítem del menú referenciaba un flag de permiso; la sesión PHP portaba el rol del usuario y solo se renderizaban los ítems permitidos. Agregar un nuevo módulo requería un registro en la base de datos, no un cambio de código. Esto permitía a los administradores configurar el acceso por departamento o función sin intervención del desarrollador.</p>
+      </div>
+
+      <div class="decision" data-lang="en">
+        <div class="decision-title">PDF and Excel reporting built-in</div>
+        <p>Integrated FPDF and a PHP Excel library directly into the system to generate printable reports per module — medication dispensing summaries, consultation histories by patient, billing batches by provider (ORPA), and reimbursement detail sheets. This eliminated the need for operators to export data and format reports manually, and produced standardized documents compatible with the municipality's administrative processes.</p>
+      </div>
+      <div class="decision" data-lang="es">
+        <div class="decision-title">Generación de reportes PDF y Excel integrada</div>
+        <p>Integré FPDF y una librería PHP para Excel directamente en el sistema para generar reportes imprimibles por módulo — resúmenes de despacho de medicamentos, historiales de consultas por paciente, lotes de facturación por proveedor (ORPA) y hojas de detalle de reembolsos. Esto eliminó la necesidad de que los operadores exportaran datos y formatearan reportes manualmente, produciendo documentos estandarizados compatibles con los procesos administrativos de la alcaldía.</p>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SCOPE -->
+    <section>
+      <h2 data-lang="en">Technical Scope</h2>
+      <h2 data-lang="es">Alcance Técnico</h2>
+      <p data-lang="en">16 functional modules: beneficiary registration, employee management, planned consultations, preventive care, urgencies, emergencies (with extensions), specialist referrals, CIE-10 diagnosis lookup, medication dispensing (dosificada), laboratory exams, chronic disease tracking, reimbursement management, provider billing (ORPA), payment processing, establishment catalog, and specialist-to-doctor assignment. Supporting systems: role-based access control, session management, dynamic menu, AJAX modal dialogs, paginated search across all entities, and cross-module reporting. Data model: 40+ tables with enforced foreign keys, full audit columns (operator, dates, status flags), and dual-status records for approval workflows. Infrastructure: PHP on Linux e-Smith server, MySQL 5.0, ADOdb abstraction layer, FPDF for PDF generation, DHTML Suite for modal UI, bubble tooltips, and a custom JavaScript calendar.</p>
+      <p data-lang="es">16 módulos funcionales: registro de beneficiarios, gestión de empleados, consultas planificadas, atención preventiva, urgencias, emergencias (con extensiones), referidos a especialistas, consulta diagnóstica CIE-10, despacho de medicamentos (dosificada), exámenes de laboratorio, seguimiento de enfermedades crónicas, gestión de reembolsos, facturación a proveedores (ORPA), procesamiento de pagos, catálogo de establecimientos y asignación especialista-médico. Sistemas de soporte: control de acceso basado en roles, manejo de sesiones, menú dinámico, diálogos modales AJAX, búsqueda paginada en todas las entidades y reportes inter-módulo. Modelo de datos: 40+ tablas con claves foráneas aplicadas, columnas de auditoría completas (operador, fechas, indicadores de estado) y registros de doble estado para flujos de aprobación. Infraestructura: PHP en servidor Linux e-Smith, MySQL 5.0, capa de abstracción ADOdb, FPDF para generación de PDF, DHTML Suite para UI modal, tooltips tipo burbuja y un calendario JavaScript personalizado.</p>
+      <div class="tags">
+        <span class="tag">PHP</span>
+        <span class="tag">MySQL 5.0</span>
+        <span class="tag">ADOdb</span>
+        <span class="tag">FPDF</span>
+        <span class="tag">AJAX</span>
+        <span class="tag">CIE-10 / ICD-10</span>
+        <span class="tag">RBAC</span>
+        <span class="tag">Linux e-Smith</span>
+        <span class="tag">Healthcare IS</span>
+        <span class="tag">Municipal Government</span>
+      </div>
+    </section>
+
+    <!-- OUTCOME -->
+    <section>
+      <h2 data-lang="en">Outcome & Reflection</h2>
+      <h2 data-lang="es">Resultado y Reflexión</h2>
+      <p data-lang="en">SISVAR replaced a fully manual process with a tracked, auditable system that processed over 110,000 medical cost transactions across nearly 28,000 insured individuals. It gave the municipality — for the first time — financial visibility into its health insurance program: how much was being spent per benefit type, per provider, and per period.</p>
+      <p data-lang="en">Designing a 40-table relational schema, writing a class-per-entity PHP architecture, and building 16 interconnected modules while keeping them independent enough to load on demand required clear thinking about separation of concerns without formal frameworks to enforce it. The AJAX single-panel pattern — implemented in raw JavaScript without any modern framework — was a deliberate architectural choice that kept the operator experience fluid despite the system's breadth.</p>
+      <p data-lang="es">SISVAR reemplazó un proceso completamente manual con un sistema rastreable y auditable que procesó más de 110.000 transacciones de costos médicos para casi 28.000 personas aseguradas. Le dio a la alcaldía — por primera vez — visibilidad financiera sobre su programa de seguro de salud: cuánto se gastaba por tipo de beneficio, por proveedor y por período.</p>
+      <p data-lang="es">Diseñar un esquema relacional de 40 tablas, escribir una arquitectura PHP de clase-por-entidad y construir 16 módulos interconectados mientras se mantenían suficientemente independientes para cargarse bajo demanda requirió claridad sobre la separación de responsabilidades sin frameworks formales que la impusieran. El patrón de panel único AJAX — implementado en JavaScript puro sin ningún framework moderno — fue una decisión arquitectónica deliberada que mantuvo la experiencia del operador fluida a pesar de la amplitud del sistema.</p>
+    </section>
+
+  </div>
+
+  <footer class="footer">Hector Capriles · South Florida · 2026</footer>
+
+  <script>
+    function setLang(l) {
+      document.body.classList.toggle('es', l === 'es');
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.textContent.trim().toLowerCase() === l));
+      try { localStorage.setItem('portfolio-lang', l); } catch(e) {}
+    }
+    try { if (localStorage.getItem('portfolio-lang') === 'es') setLang('es'); } catch(e) {}
+  </script>
+</body>
+</html>
