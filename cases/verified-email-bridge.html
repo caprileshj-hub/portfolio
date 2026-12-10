@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verified Email Bridge — Hector Capriles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+    :root {
+      --bg: #0a0f14; --surface: #111920; --border: #1e2a35;
+      --accent: #2dd4bf; --accent-dim: rgba(45,212,191,0.12);
+      --text: #e2e8f0; --text-muted: #8899a8; --text-dim: #4a5e6f;
+      --font-body: 'DM Sans', sans-serif; --font-mono: 'Space Mono', monospace;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: var(--font-body); background: var(--bg); color: var(--text); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { opacity: .8; }
+
+    .lang-toggle { position: fixed; top: 1.25rem; right: 1.5rem; display: flex; font-family: var(--font-mono); font-size: 0.7rem; z-index: 100; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+    .lang-btn { background: var(--surface); color: var(--text-dim); border: none; padding: 0.4rem 0.75rem; cursor: pointer; transition: all .2s; }
+    .lang-btn.active { background: var(--accent-dim); color: var(--accent); }
+    .lang-btn:hover { color: var(--accent); }
+
+    [data-lang="es"] { display: none !important; }
+    body.es [data-lang="en"] { display: none !important; }
+    body.es [data-lang="es"] { display: block !important; }
+
+    .back { max-width: 800px; margin: 0 auto; padding: 2rem 2rem 0; }
+    .back a { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); border-bottom: 1px solid var(--border); padding-bottom: 2px; }
+    .back a:hover { color: var(--accent); border-color: var(--accent); }
+
+    .hero { max-width: 800px; margin: 0 auto; padding: 3rem 2rem 2.5rem; border-bottom: 1px solid var(--border); }
+    .hero-label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+    .hero h1 { font-size: 1.9rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    .hero-org { font-size: 1.05rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+
+    .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+    .meta-label { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 0.3rem; }
+    .meta-value { font-size: 0.92rem; color: var(--text-muted); }
+
+    .content { max-width: 800px; margin: 0 auto; padding: 2.5rem 2rem; }
+    .content section { margin-bottom: 2.5rem; }
+    .content h2 { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--border); }
+    .content p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; }
+
+    .highlights { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0; }
+    .highlight-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1.25rem 1.5rem; }
+    .highlight-num { font-family: var(--font-mono); font-size: 1.5rem; font-weight: 700; color: var(--accent); margin-bottom: 0.2rem; }
+    .highlight-desc { font-size: 0.8rem; color: var(--text-muted); }
+
+    .decision { background: var(--surface); border-left: 3px solid var(--accent); border-radius: 0 6px 6px 0; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+    .decision-title { font-weight: 600; font-size: 0.92rem; color: var(--text); margin-bottom: 0.4rem; }
+    .decision p { margin-bottom: 0; font-size: 0.88rem; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+    .tag { font-family: var(--font-mono); font-size: 0.65rem; background: var(--accent-dim); color: var(--accent); padding: 0.2rem 0.6rem; border-radius: 3px; }
+
+    .footer { max-width: 800px; margin: 0 auto; padding: 2rem 2rem 3rem; border-top: 1px solid var(--border); font-size: 0.75rem; color: var(--text-dim); font-family: var(--font-mono); }
+
+    @media (max-width: 600px) {
+      .hero { padding: 2rem 1.25rem; } .hero h1 { font-size: 1.4rem; }
+      .content { padding: 2rem 1.25rem; } .highlights { grid-template-columns: 1fr; }
+      .meta { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+<style>
+.flow {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:1.2rem 0;}
+.flow span {background:var(--surface);border:1px solid var(--border);padding:.5rem .8rem;border-radius:6px;font-size:.85rem;}
+.flow b {color:var(--accent);}
+.metrics {display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:.75rem;margin:1.25rem 0;}
+.metric {border:1px solid var(--border);background:var(--surface);border-radius:6px;padding:1rem;}
+.metric strong {display:block;font-family:var(--font-mono);font-size:1.5rem;color:var(--accent);}
+.metric span {font-size:.82rem;color:var(--text-muted);}
+.content ul {padding-left:1.25rem;margin:0 0 1rem;color:var(--text-muted);}
+.content li {margin-bottom:.45rem;font-size:.95rem;}
+</style>
+</head>
+<body>
+<div class="lang-toggle"><button class="lang-btn active" onclick="setLang('en')">EN</button><button class="lang-btn" onclick="setLang('es')">ES</button></div>
+<div class="back"><a href="../index.html"><span data-lang="en">← All projects</span><span data-lang="es">← Todos los proyectos</span></a></div>
+<header class="hero">
+<div class="hero-label" data-lang="en">Case study · Applied AI & infrastructure automation</div><div class="hero-label" data-lang="es">Caso de estudio · IA aplicada y automatización de infraestructura</div>
+<h1 data-lang="en">Verified Email Bridge — Yahoo to Gmail</h1><h1 data-lang="es">Puente de correo verificado — Yahoo a Gmail</h1>
+<p class="hero-org" data-lang="en">Self-hosted, automated and integrity-checked email consolidation</p><p class="hero-org" data-lang="es">Centralización de correo autoalojada, automatizada y con verificación de integridad</p>
+<div class="meta"><div><div class="meta-label">Year / Año</div><div class="meta-value">2026</div></div><div><div class="meta-label" data-lang="en">Role</div><div class="meta-label" data-lang="es">Rol</div><div class="meta-value" data-lang="en">Architecture, requirements, orchestration and production oversight</div><div class="meta-value" data-lang="es">Arquitectura, requisitos, orquestación y supervisión de producción</div></div><div><div class="meta-label" data-lang="en">Stack</div><div class="meta-label" data-lang="es">Tecnologías</div><div class="meta-value">Thunderbird · IMAP · OAuth · JavaScript · Python · SQLite · systemd</div></div></div>
+</header>
+<main class="content">
+<section><h2 data-lang="en">Challenge</h2><h2 data-lang="es">Desafío</h2>
+<p data-lang="en">Consolidate incoming and historical email into Gmail without a paid forwarding subscription, while preserving original sender, recipients, message content, MIME attachments and timestamps as supported by the providers. New mail must remain available in Yahoo whenever the local host is offline.</p>
+<p data-lang="es">Centralizar correo entrante e histórico en Gmail sin una suscripción de reenvío de pago, preservando remitente, destinatarios, contenido, adjuntos MIME y fechas según lo permitan los proveedores. El correo nuevo debe permanecer accesible en Yahoo cuando el servidor local esté fuera de servicio.</p></section>
+<section><h2 data-lang="en">Architecture</h2><h2 data-lang="es">Arquitectura</h2>
+<div class="flow" data-lang="en"><span>Yahoo IMAP</span><b>→</b><span>Thunderbird / OAuth</span><b>→</b><span>Gmail IMAP</span><b>→</b><span>Independent verification</span><b>→</b><span>Selective source retirement</span></div>
+<div class="flow" data-lang="es"><span>Yahoo IMAP</span><b>→</b><span>Thunderbird / OAuth</span><b>→</b><span>Gmail IMAP</span><b>→</b><span>Verificación independiente</span><b>→</b><span>Retiro selectivo del original</span></div>
+<p data-lang="en">A headless Thunderbird extension runs under systemd on Linux, with existing OAuth authentication. The bridge reads without marking messages as read, copies message data using IMAP APPEND rather than SMTP forwarding, and promotes new arrivals to the Gmail inbox. Durable SQLite journals hold message identity, reservations, confirmation states and recovery checkpoints. Historical migration uses a separate reconciliation flow and preserves its label structure.</p>
+<p data-lang="es">Una extensión de Thunderbird sin interfaz gráfica funciona bajo systemd en Linux, con autenticación OAuth existente. El puente lee sin marcar mensajes como leídos, copia los datos por IMAP APPEND en vez de reenviarlos mediante SMTP y coloca los nuevos mensajes en la bandeja de entrada de Gmail. Diarios SQLite persistentes registran identidades, reservas, confirmaciones y puntos de recuperación. La migración histórica utiliza un flujo de conciliación separado y conserva su estructura de etiquetas.</p></section>
+<section><h2 data-lang="en">Reliability and data integrity</h2><h2 data-lang="es">Confiabilidad e integridad de datos</h2>
+<ul data-lang="en"><li>Independent destination verification using message identity and MIME content, including attachment data.</li><li>UID and UIDVALIDITY tracking; durable reservations prevent blind retries after an uncertain acknowledgement.</li><li>Source removal only after successful verification, using UID-scoped deletion. No mailbox-wide expunge.</li><li>Ambiguous historical matches are retained rather than assumed equivalent. An unavailable host leaves incoming mail queued in the original mailbox.</li><li>Reproducible extension builds, offline protocol checks, service health signals and a rollback mechanism for software updates.</li></ul>
+<ul data-lang="es"><li>Verificación independiente en destino mediante identidad del mensaje y contenido MIME, incluidos los adjuntos.</li><li>Seguimiento de UID y UIDVALIDITY; reservas persistentes impiden reintentos ciegos ante acuses inciertos.</li><li>Eliminación del original solo después de verificar la copia, mediante borrado selectivo por UID. Sin purga global del buzón.</li><li>Las coincidencias históricas ambiguas se conservan en lugar de asumir su equivalencia. Cuando el servidor no está disponible, el correo entrante permanece en el buzón original.</li><li>Compilaciones reproducibles de la extensión, pruebas de protocolo fuera de línea, señales de salud del servicio y reversión de actualizaciones de software.</li></ul></section>
+<section><h2 data-lang="en">AI-assisted engineering workflow</h2><h2 data-lang="es">Ingeniería asistida por IA</h2>
+<p data-lang="en">I defined the constraints and acceptance criteria, coordinated a multi-model AI engineering team, and authorized production changes. ChatGPT served as orchestrator, Codex as implementation agent, and Claude and Google Antigravity as independent reviewers during development. The team used a private GitHub workflow for traceability, staged deployment, incident diagnosis and evidence-based acceptance. The production service itself does not require an AI agent, model subscription or SSH session.</p>
+<p data-lang="es">Definí las restricciones y criterios de aceptación, coordiné un equipo de ingeniería con múltiples modelos de IA y autoricé los cambios de producción. ChatGPT actuó como orquestador, Codex como agente de implementación, y Claude y Google Antigravity participaron como revisores independientes durante el desarrollo. El equipo utilizó un flujo privado de GitHub para trazabilidad, despliegue por etapas, diagnóstico de incidentes y aceptación basada en evidencia. El servicio de producción no requiere un agente de IA, suscripción a modelos ni una sesión SSH.</p></section>
+<section><h2 data-lang="en">Verified production results</h2><h2 data-lang="es">Resultados de producción verificados</h2>
+<div class="metrics"><div class="metric"><strong>1,853</strong><span data-lang="en">historical originals reconciled</span><span data-lang="es">originales históricos conciliados</span></div><div class="metric"><strong>62</strong><span data-lang="en">missing historical copies migrated</span><span data-lang="es">copias históricas faltantes migradas</span></div><div class="metric"><strong>1,442</strong><span data-lang="en">verified originals retired</span><span data-lang="es">originales verificados eliminados</span></div><div class="metric"><strong>0</strong><span data-lang="en">unresolved retirement reservations</span><span data-lang="es">reservas de retiro sin resolver</span></div></div>
+<p data-lang="en">At the December 2026 acceptance checkpoint, 1,437 historical and five new originals had been removed only after verification of distinct Gmail copies. A further 416 historical originals were retained because of unresolved equivalence or multiplicity. No duplicate APPEND was recorded for the 62 migrated messages. These figures describe one real deployment, not a guarantee for every mailbox or provider; no message-level personal data is published.</p>
+<p data-lang="es">En el cierre de aceptación de diciembre de 2026, se habían eliminado 1.437 originales históricos y cinco nuevos solo tras verificar copias distintas en Gmail. Otros 416 originales históricos permanecieron en Yahoo por equivalencia o multiplicidad no resuelta. No se registró ningún APPEND duplicado para los 62 mensajes migrados. Estas cifras corresponden a un despliegue real, no a una garantía aplicable a todos los buzones o proveedores; no se publican datos personales de mensajes.</p></section>
+<section><h2 data-lang="en">Outcome and limitations</h2><h2 data-lang="es">Resultado y limitaciones</h2>
+<p data-lang="en">The recurring bridge runs autonomously on existing hardware, without a paid mail-forwarding subscription. The implementation was validated for a specific Yahoo/Gmail configuration; transfer metadata can differ across provider interfaces, and automatic deletion is appropriate only when strict verification succeeds. The standalone release is being prepared separately from the private deployment.</p>
+<p data-lang="es">El puente recurrente opera de forma autónoma con hardware existente, sin suscripción de pago para el reenvío. La implementación se validó en una configuración específica de Yahoo/Gmail; los metadatos pueden diferir entre interfaces del proveedor y la eliminación automática solo es apropiada cuando supera una verificación estricta. La versión independiente se está preparando por separado del despliegue privado.</p>
+</section>
+</main>
+<footer class="footer">Hector Capriles · 2026</footer>
+<script>function setLang(l){document.documentElement.lang=l;document.body.classList.toggle('es',l==='es');document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active',b.textContent.trim().toLowerCase()===l));try{localStorage.setItem('portfolio-lang',l);}catch(e){}}try{if(localStorage.getItem('portfolio-lang')==='es')setLang('es');}catch(e){}</script>
+</body></html>
